@@ -74,6 +74,8 @@ export const FloatingWhatsApp: React.FC = () => {
                     trackAndOpenWhatsApp({
                       buttonLocation: 'Global Floating Widget',
                       branchName: branch.area,
+                      branch: branch.id === 'branch-1' || branch.slug === 'al-majaz' ? 'al_majaz' : 'main',
+                      clickLocation: 'floating_widget',
                       contextDetails: `Floating Popup - ${branch.name}`
                     });
                   }}

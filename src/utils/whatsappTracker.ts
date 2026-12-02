@@ -5,20 +5,55 @@ const isMobileDevice = (): boolean => {
   return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
 };
 
+export type WaClickBranch = 'main' | 'al_majaz';
+export type WaClickLocation = 'hero' | 'floating_widget' | 'footer' | 'service_page';
+
 export interface TrackClickOptions extends WhatsAppLinkOptions {
   buttonLocation: string;
   pagePath?: string;
   contextDetails?: string;
   customUrl?: string;
+  branch?: WaClickBranch;
+  clickLocation?: WaClickLocation;
+}
+
+function resolveWaBranch(options: TrackClickOptions): WaClickBranch {
+  if (options.branch) return options.branch;
+  if (/majaz/i.test(options.branchName || '') || /majaz/i.test(options.contextDetails || '')) {
+    return 'al_majaz';
+  }
+  return 'main';
+}
+
+function resolveWaClickLocation(options: TrackClickOptions): WaClickLocation {
+  if (options.clickLocation) return options.clickLocation;
+  const loc = options.buttonLocation.toLowerCase();
+  if (loc.includes('floating')) return 'floating_widget';
+  if (loc.includes('footer')) return 'footer';
+  if (loc.includes('hero')) return 'hero';
+  return 'service_page';
 }
 
 /**
- * Explicit helper to record click events and return target URL
+ * Explicit helper to record click events, push GTM dataLayer event, and return target URL
  */
 export const trackAndOpenWhatsApp = (options: TrackClickOptions): string => {
   try {
     (window as any).__lastWaTrackTime = Date.now();
   } catch {}
+
+  const branch = resolveWaBranch(options);
+  const click_location = resolveWaClickLocation(options);
+
+  if (typeof window !== 'undefined') {
+    const win = window as Window & { dataLayer?: Record<string, unknown>[] };
+    win.dataLayer = win.dataLayer || [];
+    win.dataLayer.push({
+      event: 'wa_button_click',
+      branch,
+      click_location
+    });
+  }
 
   const targetUrl = options.customUrl || getWhatsAppLink(options);
   const pagePath = options.pagePath || (window.location.pathname + window.location.hash) || '/';

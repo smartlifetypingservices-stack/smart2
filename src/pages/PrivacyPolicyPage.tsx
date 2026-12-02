@@ -126,6 +126,14 @@ export const PrivacyPolicyPage: React.FC<PrivacyPolicyPageProps> = ({ onNavigate
             <p className="text-xs text-slate-600">Contact our data protection team directly via WhatsApp for quick assistance.</p>
             <a
               href={getWhatsAppLink({ message: 'Hi Smart Life Typing, I have a privacy policy inquiry.' })}
+              onClick={() => {
+                trackAndOpenWhatsApp({
+                  buttonLocation: 'Privacy Policy Sidebar Contact',
+                  branch: 'main',
+                  clickLocation: 'service_page',
+                  contextDetails: 'Privacy Policy Sidebar Contact'
+                });
+              }}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 hover:text-emerald-800 transition-colors pt-1"

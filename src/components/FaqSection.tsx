@@ -94,6 +94,15 @@ export const FaqSection: React.FC = () => {
                       <div className="mt-3 pt-3 border-t border-slate-200 flex items-center gap-2">
                         <a
                           href={getWhatsAppLink({ faqQuestion: 'Check visa status' })}
+                          onClick={() => {
+                            trackAndOpenWhatsApp({
+                              buttonLocation: 'Homepage FAQ Visa Status CTA',
+                              faqQuestion: 'Check visa status',
+                              branch: 'main',
+                              clickLocation: 'service_page',
+                              contextDetails: 'FAQ Section - Check visa status'
+                            });
+                          }}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 hover:underline"

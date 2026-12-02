@@ -295,6 +295,8 @@ export const Hero: React.FC<HeroProps> = ({
                     e.stopPropagation();
                     trackAndOpenWhatsApp({
                       buttonLocation: 'Hero Primary CTA',
+                      branch: 'main',
+                      clickLocation: 'hero',
                       contextDetails: 'Hero - Instant WhatsApp Inquiry'
                     });
                   }}
@@ -473,6 +475,8 @@ export const Hero: React.FC<HeroProps> = ({
                           trackAndOpenWhatsApp({
                             buttonLocation: 'Hero Featured Mobile Card',
                             serviceTitle: currentService.title,
+                            branch: 'main',
+                            clickLocation: 'hero',
                             contextDetails: `Hero Featured Mobile - ${currentService.title}`
                           });
                         }}

@@ -168,6 +168,8 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ serviceId,
                   trackAndOpenWhatsApp({
                     buttonLocation: 'Service Page Document Checklist CTA',
                     serviceTitle: service.title,
+                    branch: 'main',
+                    clickLocation: 'service_page',
                     contextDetails: `Service Page Checklist: ${service.title}`
                   });
                 }}
@@ -300,6 +302,8 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ serviceId,
                 trackAndOpenWhatsApp({
                   buttonLocation: 'Service Page Sidebar Action CTA',
                   serviceTitle: service.title,
+                  branch: 'main',
+                  clickLocation: 'service_page',
                   contextDetails: `Service Page Sidebar: ${service.title}`
                 });
               }}

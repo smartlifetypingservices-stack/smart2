@@ -269,6 +269,15 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
                     </a>
                     <a
                       href={getWhatsAppLink({ serviceTitle: service.title })}
+                      onClick={() => {
+                        trackAndOpenWhatsApp({
+                          buttonLocation: 'Services Catalog Card',
+                          serviceTitle: service.title,
+                          branch: 'main',
+                          clickLocation: 'service_page',
+                          contextDetails: `Service: ${service.title}`
+                        });
+                      }}
                       data-wa-location="Services Catalog Card"
                       data-wa-context={`Service: ${service.title}`}
                       target="_blank"

@@ -3,6 +3,7 @@ import { FAQS_DATA } from '../data/faqsData';
 import { BRANCHES_DATA } from '../data/branchesData';
 import { Branch, FaqItem } from '../types';
 import { getWhatsAppLink } from '../config/whatsapp';
+import { trackAndOpenWhatsApp } from '../utils/whatsappTracker';
 import { subscribeFaqs, subscribeBranches } from '../firebase/dbServices';
 import {
   HelpCircle,
@@ -135,6 +136,15 @@ export const FaqPage: React.FC = () => {
                       <span>Category: <strong className="text-slate-800">{faq.category}</strong></span>
                       <a
                         href={getWhatsAppLink({ faqQuestion: faq.question })}
+                        onClick={() => {
+                          trackAndOpenWhatsApp({
+                            buttonLocation: 'FAQ Page Question CTA',
+                            faqQuestion: faq.question,
+                            branch: 'main',
+                            clickLocation: 'service_page',
+                            contextDetails: `FAQ: ${faq.question}`
+                          });
+                        }}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="font-bold text-emerald-700 hover:underline flex items-center gap-1"
@@ -169,6 +179,14 @@ export const FaqPage: React.FC = () => {
           </a>
           <a
             href={getWhatsAppLink({ message: 'Hello Smart Life Typing Services, I have a question.' })}
+            onClick={() => {
+              trackAndOpenWhatsApp({
+                buttonLocation: 'FAQ Page Consultation CTA',
+                branch: 'main',
+                clickLocation: 'service_page',
+                contextDetails: 'FAQ Page - WhatsApp Consultation'
+              });
+            }}
             target="_blank"
             rel="noopener noreferrer"
             className="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-4 py-2.5 rounded-lg transition-colors flex items-center gap-1.5 shadow-2xs"

@@ -153,6 +153,8 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 e.stopPropagation();
                 trackAndOpenWhatsApp({
                   buttonLocation: 'Footer Instant WhatsApp Support',
+                  branch: 'main',
+                  clickLocation: 'footer',
                   contextDetails: 'Footer - Instant WhatsApp Support'
                 });
               }}

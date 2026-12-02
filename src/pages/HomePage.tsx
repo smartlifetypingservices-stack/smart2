@@ -11,6 +11,7 @@ import { ServiceItem, Branch } from '../types';
 import { subscribeServices, subscribeBranches, subscribeBlogPosts } from '../firebase/dbServices';
 import { handleSpaClick } from '../utils/navigation';
 import { PictureImage } from '../components/PictureImage';
+import { trackAndOpenWhatsApp } from '../utils/whatsappTracker';
 import { 
   ArrowRight, 
   CheckCircle2, 
@@ -205,6 +206,15 @@ export const HomePage: React.FC<HomePageProps> = ({
                       </a>
                       <a
                         href={getWhatsAppLink({ serviceTitle: service.title })}
+                        onClick={() => {
+                          trackAndOpenWhatsApp({
+                            buttonLocation: 'Homepage Service Card',
+                            serviceTitle: service.title,
+                            branch: 'main',
+                            clickLocation: 'service_page',
+                            contextDetails: `Service: ${service.title}`
+                          });
+                        }}
                         data-wa-location="Homepage Service Card"
                         data-wa-context={`Service: ${service.title}`}
                         target="_blank"
@@ -379,6 +389,15 @@ export const HomePage: React.FC<HomePageProps> = ({
                   </a>
                   <a
                     href={getWhatsAppLink({ branchName: branch.area })}
+                    onClick={() => {
+                      trackAndOpenWhatsApp({
+                        buttonLocation: 'Homepage Branch Card',
+                        branchName: branch.area,
+                        branch: branch.id === 'branch-1' || branch.slug === 'al-majaz' ? 'al_majaz' : 'main',
+                        clickLocation: 'service_page',
+                        contextDetails: `Homepage Branch Card: ${branch.name}`
+                      });
+                    }}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold py-2 px-3 rounded-lg text-center transition-colors flex items-center justify-center gap-1.5"
