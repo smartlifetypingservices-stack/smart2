@@ -123,7 +123,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ serviceId,
         <div className="lg:col-span-8 space-y-8">
           
           {/* Header Metadata & Title */}
-          <header className="space-y-4">
+          <div className="space-y-4">
             <div className="flex flex-wrap items-center gap-3 text-xs">
               <span className="font-bold text-blue-700 bg-blue-50 px-2.5 py-1 rounded text-[11px] uppercase tracking-wider border border-blue-100">
                 {service.categoryLabel || service.category}
@@ -146,7 +146,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ serviceId,
             <p className="text-slate-700 text-sm sm:text-base leading-relaxed italic border-l-3 border-blue-600 pl-4 bg-slate-50/80 py-3 rounded-r-lg">
               {service.shortDesc}
             </p>
-          </header>
+          </div>
 
           {/* Service Detailed Overview */}
           <section className="space-y-3">
@@ -164,7 +164,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ serviceId,
             <div className="flex items-center justify-between gap-3 border-b border-slate-200 pb-3">
               <div className="flex items-center gap-2 text-slate-900 font-bold text-base">
                 <ShieldCheck className="w-5 h-5 text-emerald-600 shrink-0" />
-                <h3>Required Documents Checklist</h3>
+                <h2>Required Documents Checklist</h2>
               </div>
 
               <button
@@ -215,19 +215,19 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ serviceId,
             <div className="grid sm:grid-cols-3 gap-4 text-xs">
               <div className="bg-white p-4 rounded-xl border border-slate-200 space-y-1">
                 <span className="w-6 h-6 rounded-full bg-blue-100 text-blue-700 font-bold flex items-center justify-center text-xs">1</span>
-                <h4 className="font-bold text-slate-900 text-sm">Document Verification</h4>
+                <h3 className="font-bold text-slate-900 text-sm">Document Verification</h3>
                 <p className="text-slate-600 leading-relaxed">Send scans via WhatsApp or visit our Abu Shagara/Al Majaz branch for pre-check.</p>
               </div>
 
               <div className="bg-white p-4 rounded-xl border border-slate-200 space-y-1">
                 <span className="w-6 h-6 rounded-full bg-blue-100 text-blue-700 font-bold flex items-center justify-center text-xs">2</span>
-                <h4 className="font-bold text-slate-900 text-sm">Application Typing</h4>
+                <h3 className="font-bold text-slate-900 text-sm">Application Typing</h3>
                 <p className="text-slate-600 leading-relaxed">Our licensed typists file your application with official government portals (ICP/GDRFA/MoHRE).</p>
               </div>
 
               <div className="bg-white p-4 rounded-xl border border-slate-200 space-y-1">
                 <span className="w-6 h-6 rounded-full bg-blue-100 text-blue-700 font-bold flex items-center justify-center text-xs">3</span>
-                <h4 className="font-bold text-slate-900 text-sm">Receipt & Approval</h4>
+                <h3 className="font-bold text-slate-900 text-sm">Receipt & Approval</h3>
                 <p className="text-slate-600 leading-relaxed">Receive instant typing receipt and status tracking directly on your mobile.</p>
               </div>
             </div>
@@ -237,7 +237,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ serviceId,
           <section className="space-y-3 pt-4 border-t border-slate-200/80">
             <div className="flex items-center gap-2 text-slate-900 font-bold text-base pb-2">
               <HelpCircle className="w-4.5 h-4.5 text-blue-600 shrink-0" />
-              <h3>Frequently Asked Questions About {service.title}</h3>
+              <h2>Frequently Asked Questions About {service.title}</h2>
             </div>
 
             <div className="space-y-3 text-xs sm:text-sm">
@@ -267,7 +267,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ serviceId,
             <span className="text-[11px] font-bold text-emerald-700 uppercase tracking-wider block">
               Fast Application Filing
             </span>
-            <h4 className="font-bold text-slate-900 text-base">Inquire About {service.title}</h4>
+            <p className="font-bold text-slate-900 text-base">Inquire About {service.title}</p>
             <p className="text-xs text-slate-600 leading-relaxed">
               Connect with our senior Sharjah documentation consultant directly via WhatsApp.
             </p>
@@ -335,9 +335,9 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ serviceId,
           {/* Related Services List */}
           {relatedServices.length > 0 && (
             <div className="space-y-3 pt-2">
-              <h4 className="font-bold text-slate-900 text-xs uppercase tracking-wider border-b border-slate-200 pb-2">
+              <h2 className="font-bold text-slate-900 text-xs uppercase tracking-wider border-b border-slate-200 pb-2">
                 Related {service.categoryLabel || 'Typing'} Services
-              </h4>
+              </h2>
 
               <div className="space-y-2">
                 {relatedServices.map((rel) => (
@@ -346,9 +346,9 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ serviceId,
                     onClick={() => onNavigate('service-detail', rel.id)}
                     className="bg-white border border-slate-200 rounded-lg p-3 hover:border-slate-300 transition-all cursor-pointer space-y-1 group"
                   >
-                    <h5 className="font-bold text-slate-900 text-xs leading-snug group-hover:text-blue-700 transition-colors">
+                    <h3 className="font-bold text-slate-900 text-xs leading-snug group-hover:text-blue-700 transition-colors">
                       {rel.title}
-                    </h5>
+                    </h3>
                     <span className="text-[10px] text-slate-400 font-medium block">
                       Processing: {rel.processingTime}
                     </span>

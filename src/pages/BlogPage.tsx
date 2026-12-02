@@ -61,7 +61,7 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onNavigate }) => {
             UAE Government & Typing Updates
           </h1>
           <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
-            Read practical guides and rule changes for Sharjah residence visas, certificate attestation, Indian passport renewals, and MoHRE labor contracts.
+            Read practical guides, UAE government and typing updates, and rule changes for Sharjah residence visas, certificate attestation, Indian passport renewals, and MoHRE labor contracts.
           </p>
 
           {/* Search bar */}

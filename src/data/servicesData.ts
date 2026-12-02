@@ -128,7 +128,7 @@ export const SERVICES_DATA: ServiceItem[] = [
     title: 'Company Formation & Business PRO Services',
     category: 'corporate',
     categoryLabel: 'Corporate Services',
-    shortDesc: 'Trade license issuance & renewal, Economic Development Department typing, Establishment Card, and Corporate PRO solutions.',
+    shortDesc: 'Company formation and business PRO services, including trade license issuance & renewal, Economic Development Department typing, and Establishment Cards.',
     fullDesc: 'End-to-end corporate services for business owners and investors in Sharjah and Dubai. We assist with SEDD trade license renewals, Memorandum of Association (MOA) typing, civil work permits, and investor visa processing.',
     requiredDocuments: [
       'Trade License Copy / Initial Approval',

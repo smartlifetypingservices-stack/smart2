@@ -167,8 +167,8 @@ export const ArticlePage: React.FC<ArticlePageProps> = ({ articleSlug, onNavigat
                   SL
                 </div>
                 <div>
-                  <p className="font-bold text-slate-900">{article.author}</p>
-                  <p className="text-[11px] text-slate-500">Sharjah Government Typing Specialists</p>
+                  <span className="font-bold text-slate-900 block">{article.author}</span>
+                  <span className="text-[11px] text-slate-500 block">Sharjah Government Typing Specialists</span>
                 </div>
               </div>
 
@@ -276,7 +276,7 @@ export const ArticlePage: React.FC<ArticlePageProps> = ({ articleSlug, onNavigat
           <section className="space-y-3 pt-4 border-t border-slate-200/80">
             <div className="flex items-center gap-2 text-slate-900 font-bold text-base pb-2">
               <HelpCircle className="w-4.5 h-4.5 text-blue-600 shrink-0" />
-              <h3>Frequently Asked Questions</h3>
+              <h2>Frequently Asked Questions</h2>
             </div>
 
             <div className="space-y-3 text-xs sm:text-sm">
@@ -325,7 +325,7 @@ export const ArticlePage: React.FC<ArticlePageProps> = ({ articleSlug, onNavigat
             <span className="text-[11px] font-bold text-emerald-700 uppercase tracking-wider block">
               Direct Application Help
             </span>
-            <h4 className="font-bold text-slate-900 text-sm">Need Help Filing This Document?</h4>
+            <p className="font-bold text-slate-900 text-sm">Need Help Filing This Document?</p>
             <p className="text-xs text-slate-600 leading-relaxed">
               Send scans via WhatsApp for immediate typing pre-checks and filing.
             </p>
@@ -372,9 +372,9 @@ export const ArticlePage: React.FC<ArticlePageProps> = ({ articleSlug, onNavigat
 
           {/* Related Articles Widget */}
           <div className="space-y-3 pt-2">
-            <h4 className="font-bold text-slate-900 text-xs uppercase tracking-wider border-b border-slate-200 pb-2">
+            <h2 className="font-bold text-slate-900 text-xs uppercase tracking-wider border-b border-slate-200 pb-2">
               Related Sharjah Guides
-            </h4>
+            </h2>
 
             <div className="space-y-2">
               {relatedArticles.map((rel) => (
@@ -386,9 +386,9 @@ export const ArticlePage: React.FC<ArticlePageProps> = ({ articleSlug, onNavigat
                   <span className="text-[10px] font-bold text-blue-700 uppercase tracking-wider block">
                     {rel.category}
                   </span>
-                  <h5 className="font-bold text-slate-900 text-xs leading-snug group-hover:text-blue-700 transition-colors">
+                  <h3 className="font-bold text-slate-900 text-xs leading-snug group-hover:text-blue-700 transition-colors">
                     {rel.title}
-                  </h5>
+                  </h3>
                   <span className="text-[10px] text-slate-500 flex items-center gap-1 font-medium pt-1">
                     <span>Read Guide</span>
                     <ChevronRight className="w-3 h-3 text-blue-600" />

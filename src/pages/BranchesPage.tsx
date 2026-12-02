@@ -99,7 +99,7 @@ export const BranchesPage: React.FC<BranchesPageProps> = ({ selectedBranchSlug }
             Branches & Contact Information
           </h1>
           <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
-            Visit our typing offices in Sharjah for face-to-face assistance, document typing, and express consular submissions, or connect with our customer consultants online.
+            Visit our Sharjah branches for face-to-face assistance, contact information, document typing, and express consular submissions, or connect with our customer consultants online.
           </p>
         </div>
       </div>
@@ -123,7 +123,7 @@ export const BranchesPage: React.FC<BranchesPageProps> = ({ selectedBranchSlug }
                   }`}>
                   • {branch.isMain ? 'MAIN BRANCH' : 'BRANCH 2'}
                 </span>
-                <h2 className="text-xl font-bold text-slate-900 mt-1">{branch.name}</h2>
+                <p className="text-xl font-bold text-slate-900 mt-1">{branch.name}</p>
               </div>
               <div className={`p-2 rounded-lg ${selectedBranchId === branch.id ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-600'}`}>
                 <MapPin className="w-5 h-5" />

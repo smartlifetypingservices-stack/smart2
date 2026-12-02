@@ -67,7 +67,7 @@ export const FaqPage: React.FC = () => {
             Frequently Asked Questions
           </h1>
           <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
-            Get clear answers to common questions regarding UAE family visas, document typing turnaround times, Indian consulate renewals, and attestation procedures.
+            Get clear answers to frequently asked questions regarding UAE family visas, document typing turnaround times, Indian consulate renewals, and attestation procedures.
           </p>
 
           {/* Search Bar */}

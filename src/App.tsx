@@ -61,11 +61,68 @@ function AdminWrapper({ onExitAdmin }: { onExitAdmin: () => void }) {
   );
 }
 
+interface ResolvedRoute {
+  currentPage: string;
+  activeArticleSlug: string;
+  selectedServiceId: string;
+  selectedBranchSlug: string | null;
+}
+
+function resolveRouteFromLocation(): ResolvedRoute {
+  const defaults: ResolvedRoute = {
+    currentPage: 'home',
+    activeArticleSlug: 'sharjah-family-visa-renewal-guide',
+    selectedServiceId: 'family-visa',
+    selectedBranchSlug: null
+  };
+
+  if (typeof window === 'undefined') return defaults;
+
+  const rawHash = window.location.hash.trim().replace(/^#/, '');
+  const pathname = window.location.pathname.toLowerCase().replace(/\/+$/, '') || '/';
+  const targetUniqueRoute = UNIQUE_ADMIN_ROUTE.toLowerCase();
+
+  if (pathname === '/' + targetUniqueRoute || rawHash.toLowerCase() === targetUniqueRoute) {
+    return { ...defaults, currentPage: 'admin' };
+  }
+  if (pathname.startsWith('/services/') || pathname.startsWith('/service/')) {
+    const id = pathname.replace(/^\/(?:services|service)\//, '').split('/')[0];
+    if (id) return { ...defaults, currentPage: 'service-detail', selectedServiceId: id };
+  }
+  if (pathname === '/services') return { ...defaults, currentPage: 'services' };
+  if (pathname.startsWith('/branches/') || pathname.startsWith('/branch/')) {
+    const slug = pathname.replace(/^\/(?:branches|branch)\//, '').split('/')[0];
+    return { ...defaults, currentPage: 'branches', selectedBranchSlug: slug };
+  }
+  if (pathname === '/branches') return { ...defaults, currentPage: 'branches', selectedBranchSlug: null };
+  if (pathname.startsWith('/guides/') || pathname.startsWith('/guide/')) {
+    const slug = pathname.replace(/^\/(?:guides|guide)\//, '').split('/')[0];
+    if (slug) return { ...defaults, currentPage: 'blog-article', activeArticleSlug: slug };
+  }
+  if (pathname === '/guides' || pathname === '/blog') return { ...defaults, currentPage: 'blog' };
+  if (pathname === '/reviews') return { ...defaults, currentPage: 'reviews' };
+  if (pathname === '/company' || pathname === '/about') return { ...defaults, currentPage: 'company' };
+  if (pathname === '/faq') return { ...defaults, currentPage: 'faq' };
+  if (pathname === '/privacy-policy' || pathname === '/privacy') return { ...defaults, currentPage: 'privacy' };
+
+  if (rawHash.toLowerCase().startsWith('service/')) {
+    const id = rawHash.replace(/service\//i, '');
+    if (id) return { ...defaults, currentPage: 'service-detail', selectedServiceId: id };
+  }
+  if (rawHash.toLowerCase().startsWith('guide/')) {
+    const slug = rawHash.replace(/guide\//i, '');
+    if (slug) return { ...defaults, currentPage: 'blog-article', activeArticleSlug: slug };
+  }
+
+  return defaults;
+}
+
 function MainContent() {
-  const [currentPage, setCurrentPage] = useState<string>('home');
-  const [activeArticleSlug, setActiveArticleSlug] = useState<string>('sharjah-family-visa-renewal-guide');
-  const [selectedServiceId, setSelectedServiceId] = useState<string>('family-visa');
-  const [selectedBranchSlug, setSelectedBranchSlug] = useState<string | null>(null);
+  const initialRoute = resolveRouteFromLocation();
+  const [currentPage, setCurrentPage] = useState<string>(initialRoute.currentPage);
+  const [activeArticleSlug, setActiveArticleSlug] = useState<string>(initialRoute.activeArticleSlug);
+  const [selectedServiceId, setSelectedServiceId] = useState<string>(initialRoute.selectedServiceId);
+  const [selectedBranchSlug, setSelectedBranchSlug] = useState<string | null>(initialRoute.selectedBranchSlug);
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [selectedServiceDocsId, setSelectedServiceDocsId] = useState<string | null>(null);
   const [liveServicesList, setLiveServicesList] = useState<ServiceItem[]>([]);

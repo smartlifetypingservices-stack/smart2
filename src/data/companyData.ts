@@ -20,7 +20,7 @@ export interface CompanyValue {
 
 export const COMPANY_STORY = {
   heading: "Smart Life Typing & Government Services",
-  subheading: "Connecting Residents, Families, and Businesses with Fast & Compliant UAE Government Solutions",
+  subheading: "About Smart Life Typing Services: connecting residents, families, and businesses with fast & compliant UAE government solutions",
   aboutText: [
     "Established in Sharjah, UAE, Smart Life Typing Services has grown to become one of the most trusted typing centers providing comprehensive government, visa, legal attestation, and consular documentation solutions across all seven Emirates.",
     "With branches strategically located in Abu Shagara and Al Majaz 1, our expert typists and document consultants handle every application with 100% accuracy, strict confidentiality, and full alignment with federal guidelines issued by ICP, MoHRE, Tasheel, Amer, and the Consulate General of India.",

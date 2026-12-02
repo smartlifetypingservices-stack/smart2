@@ -151,7 +151,7 @@ export const ReviewsPage: React.FC<ReviewsPageProps> = ({ onNavigate }) => {
             </h1>
 
             <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
-              Explore genuine, unedited customer reviews submitted by Sharjah residents and business owners for our Abu Shagara Main Branch and Al Majaz 1 Branch on{' '}
+              Explore genuine, unedited customer ratings, feedback, and reviews on Google Maps submitted by Sharjah residents and business owners for our Abu Shagara Main Branch and Al Majaz 1 Branch on{' '}
               <span className="font-semibold text-slate-800">
                 <span className="text-[#4285F4]">G</span>
                 <span className="text-[#EA4335]">o</span>
@@ -297,7 +297,7 @@ export const ReviewsPage: React.FC<ReviewsPageProps> = ({ onNavigate }) => {
         {filteredReviews.length === 0 ? (
           <div className="bg-white border border-slate-200 rounded-2xl p-12 text-center space-y-4">
             <MessageSquare className="w-12 h-12 text-slate-300 mx-auto" />
-            <h3 className="text-lg font-bold text-slate-900">No reviews match your filters</h3>
+            <p className="text-lg font-bold text-slate-900">No reviews match your filters</p>
             <p className="text-xs text-slate-500">Try clearing your search term or switching to "All" categories.</p>
             <button
               onClick={() => { setSearchQuery(''); setSelectedCategory('All'); setSelectedBranch('All'); setVisibleCount(12); }}
@@ -335,9 +335,9 @@ export const ReviewsPage: React.FC<ReviewsPageProps> = ({ onNavigate }) => {
                           </div>
 
                           <div>
-                            <h3 className="font-bold text-slate-900 text-sm leading-tight group-hover:text-[#4285F4] transition-colors flex items-center gap-1">
+                            <p className="font-bold text-slate-900 text-sm leading-tight group-hover:text-[#4285F4] transition-colors flex items-center gap-1">
                               <span>{rev.authorName}</span>
-                            </h3>
+                            </p>
                             <div className="flex items-center gap-1 text-[11px] text-slate-500">
                               <CheckCircle2 className="w-3 h-3 text-[#34A853] shrink-0" />
                               <span>Google Verified Reviewer</span>
@@ -438,7 +438,7 @@ export const ReviewsPage: React.FC<ReviewsPageProps> = ({ onNavigate }) => {
         <div className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 space-y-4">
           <div className="flex items-center gap-3 text-slate-900 font-extrabold text-base sm:text-lg">
             <ShieldCheck className="w-6 h-6 text-[#34A853]" />
-            <h3>Google Business Profile Authenticity & Verification Statement</h3>
+            <h2>Google Business Profile Authenticity & Verification Statement</h2>
           </div>
           <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">
             All reviews displayed on this platform are indexed directly from our verified <strong>Smart Life Typing & Studio Google Business Profiles</strong> (Abu Shagara Main Branch and Al Majaz 1 Branch in Sharjah). We strictly adhere to Google’s review guidelines. Every review reflects authentic customer experiences for UAE visa processing, Emirates ID typing, medical fitness scheduling, EJARI tenancy registration, SEWA connections, MoHRE labor contracts, MoFA attestations, and Indian consulate services.

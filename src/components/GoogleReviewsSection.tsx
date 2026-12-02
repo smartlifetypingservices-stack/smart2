@@ -202,9 +202,9 @@ export const GoogleReviewsSection: React.FC<GoogleReviewsSectionProps> = ({ onNa
                       </div>
 
                       <div className="min-w-0">
-                        <h3 className="font-bold text-slate-900 text-sm leading-tight group-hover:text-[#4285F4] transition-colors flex items-center gap-1 truncate">
+                        <p className="font-bold text-slate-900 text-sm leading-tight group-hover:text-[#4285F4] transition-colors flex items-center gap-1 truncate">
                           <span className="truncate">{rev.authorName}</span>
-                        </h3>
+                        </p>
                         <div className="flex items-center gap-1 text-[11px] text-slate-500">
                           <CheckCircle2 className="w-3 h-3 text-[#34A853] shrink-0" />
                           <span>Google Reviewer</span>
@@ -279,7 +279,7 @@ export const GoogleReviewsSection: React.FC<GoogleReviewsSectionProps> = ({ onNa
               </svg>
             </div>
             <div>
-              <h4 className="text-xs font-bold text-slate-900">Official Google Business Profiles</h4>
+              <h3 className="text-xs font-bold text-slate-900">Official Google Business Profiles</h3>
               <p className="text-[11px] text-slate-500">Click below to open live Google Maps, directions, and customer feedback.</p>
             </div>
           </div>

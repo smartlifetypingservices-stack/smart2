@@ -98,7 +98,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
             Our Government & Typing Services
           </h1>
           <p className="text-slate-600 text-xs sm:text-base leading-relaxed">
-            Browse our full range of typing, residence visa processing, Indian passport renewal, certificate attestation, and MoHRE labor solutions for individuals, families, and businesses.
+            Browse our full range of government and typing services, including residence visa processing, Indian passport renewal, certificate attestation, and MoHRE labor solutions for individuals, families, and businesses.
           </p>
 
           {/* Inline Search Bar */}
@@ -199,9 +199,9 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
                     )}
                   </div>
 
-                  <h3 className="text-base font-bold text-slate-900 leading-snug line-clamp-2 min-h-[2.75rem] flex items-start">
+                  <h2 className="text-base font-bold text-slate-900 leading-snug line-clamp-2 min-h-[2.75rem] flex items-start">
                     <a
-                      href={`/services/${service.id}`}
+                      href={`/services/${service.id}/`}
                       onClick={(e) => {
                         e.preventDefault();
                         onNavigate && onNavigate('service-detail', service.id);
@@ -210,7 +210,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
                     >
                       {service.title}
                     </a>
-                  </h3>
+                  </h2>
 
                   <p className="text-slate-600 text-xs leading-relaxed line-clamp-2 min-h-[2.25rem]">
                     {service.shortDesc}

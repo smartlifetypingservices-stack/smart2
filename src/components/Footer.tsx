@@ -185,10 +185,10 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
 
           {/* Column 1: Core Navigation */}
           <div className="space-y-3">
-            <h4 className="font-extrabold text-white text-xs uppercase tracking-wider text-blue-400 flex items-center gap-1.5">
+            <p className="font-extrabold text-white text-xs uppercase tracking-wider text-blue-400 flex items-center gap-1.5">
               <Globe className="w-3.5 h-3.5" />
               <span>Main Pages</span>
-            </h4>
+            </p>
             <ul className="space-y-2 text-slate-400">
               <li>
                 <a href="/" onClick={(e) => { e.preventDefault(); handleLinkClick('home'); }} className="hover:text-white transition-colors cursor-pointer text-left block">
@@ -391,10 +391,10 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
 
           {/* Column 5: Office Branches & Contact */}
           <div className="space-y-3">
-            <h4 className="font-extrabold text-white text-xs uppercase tracking-wider text-blue-400 flex items-center gap-1.5">
+            <p className="font-extrabold text-white text-xs uppercase tracking-wider text-blue-400 flex items-center gap-1.5">
               <Building2 className="w-3.5 h-3.5" />
               <span>Sharjah Offices</span>
-            </h4>
+            </p>
 
             <ul className="space-y-3 text-xs">
               <li>

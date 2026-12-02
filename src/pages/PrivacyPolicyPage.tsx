@@ -57,7 +57,7 @@ export const PrivacyPolicyPage: React.FC<PrivacyPolicyPageProps> = ({ onNavigate
         </h1>
 
         <p className="text-slate-600 text-sm sm:text-base max-w-3xl leading-relaxed">
-          Smart Life Typing Services is committed to respecting your privacy and safeguarding your personal government documents in full compliance with UAE Data Protection Regulations.
+          Smart Life Typing Services is committed to respecting your privacy policy and data security obligations while safeguarding your personal government documents in full compliance with UAE Data Protection Regulations.
         </p>
 
         <div className="flex flex-wrap items-center gap-6 text-xs text-slate-500 pt-2 font-medium">

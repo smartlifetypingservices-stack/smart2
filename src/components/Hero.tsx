@@ -415,9 +415,9 @@ export const Hero: React.FC<HeroProps> = ({
                       )}
                     </div>
 
-                    <h3 className="text-sm sm:text-base font-extrabold text-slate-900 leading-snug group-hover:text-blue-700 transition-colors">
+                    <p className="text-sm sm:text-base font-extrabold text-slate-900 leading-snug group-hover:text-blue-700 transition-colors">
                       {currentService.title}
-                    </h3>
+                    </p>
 
                     <p className="text-xs text-slate-500 leading-relaxed line-clamp-2">
                       {currentService.shortDesc}
@@ -518,9 +518,9 @@ export const Hero: React.FC<HeroProps> = ({
                         )}
                       </div>
 
-                      <h3 className="text-base font-extrabold text-slate-900 leading-snug group-hover:text-blue-700 transition-colors line-clamp-2">
+                      <p className="text-base font-extrabold text-slate-900 leading-snug group-hover:text-blue-700 transition-colors line-clamp-2">
                         {card1.title}
-                      </h3>
+                      </p>
 
                       <p className="text-[11px] text-slate-500 leading-relaxed line-clamp-2">
                         {card1.shortDesc}
@@ -596,9 +596,9 @@ export const Hero: React.FC<HeroProps> = ({
                         )}
                       </div>
 
-                      <h3 className="text-base font-extrabold text-slate-900 leading-snug group-hover:text-blue-700 transition-colors line-clamp-2">
+                      <p className="text-base font-extrabold text-slate-900 leading-snug group-hover:text-blue-700 transition-colors line-clamp-2">
                         {card2.title}
-                      </h3>
+                      </p>
 
                       <p className="text-[11px] text-slate-500 leading-relaxed line-clamp-2">
                         {card2.shortDesc}
