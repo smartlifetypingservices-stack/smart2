@@ -8,6 +8,7 @@ import { BRANCHES_DATA } from '../data/branchesData';
 import { getWhatsAppLink, getWhatsAppDisplayNumber } from '../config/whatsapp';
 import { trackAndOpenWhatsApp } from '../utils/whatsappTracker';
 import { handleSpaClick } from '../utils/navigation';
+import { PictureImage } from './PictureImage';
 
 interface FooterProps {
   onNavigate: (page: string, slug?: string) => void;
@@ -56,9 +57,12 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
           <div className="lg:col-span-5 space-y-4">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-xl bg-white flex items-center justify-center p-1 shadow-md shrink-0">
-                <img
+                <PictureImage
                   src="/images/clients/logo-Black.png"
                   alt="Smart Life Logo"
+                  width={3464}
+                  height={3464}
+                  loading="lazy"
                   className="w-full h-full object-contain"
                 />
               </div>

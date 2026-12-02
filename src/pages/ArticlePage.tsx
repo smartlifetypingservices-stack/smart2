@@ -7,6 +7,7 @@ import { getWhatsAppLink } from '../config/whatsapp';
 import { trackAndOpenWhatsApp } from '../utils/whatsappTracker';
 import { subscribeBlogPosts, subscribeServices, subscribeBranches } from '../firebase/dbServices';
 import { handleSpaClick } from '../utils/navigation';
+import { PictureImage } from '../components/PictureImage';
 import { 
   BookOpen, 
   Clock, 
@@ -169,10 +170,13 @@ export const ArticlePage: React.FC<ArticlePageProps> = ({ articleSlug, onNavigat
           {/* Featured Cover Image */}
           {article.coverImage && (
             <div className="w-full h-72 sm:h-96 rounded-xl overflow-hidden bg-slate-100 border border-slate-200/80 shadow-2xs">
-              <img 
-                src={article.coverImage} 
-                alt={article.title} 
-                className="w-full h-full object-cover" 
+              <PictureImage
+                src={article.coverImage}
+                alt={article.title}
+                width={1024}
+                height={576}
+                loading="eager"
+                className="w-full h-full object-cover"
               />
             </div>
           )}

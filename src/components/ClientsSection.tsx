@@ -3,6 +3,7 @@ import { CORPORATE_CLIENTS, ClientItem } from '../data/clientsData';
 import { ShieldCheck, MessageSquare, ArrowRight } from 'lucide-react';
 import { getWhatsAppLink } from '../config/whatsapp';
 import { trackAndOpenWhatsApp } from '../utils/whatsappTracker';
+import { PictureImage } from './PictureImage';
 
 export const ClientsSection: React.FC = () => {
   const [imageErrors, setImageErrors] = useState<Record<string, boolean>>({});
@@ -44,16 +45,22 @@ export const ClientsSection: React.FC = () => {
               >
                 {client.logoUrl && !hasImageError ? (
                   client.fillBox ? (
-                    <img
+                    <PictureImage
                       src={client.logoUrl}
-                      alt={client.name}
+                      alt="Partner logo"
+                      width={client.width}
+                      height={client.height}
+                      loading="lazy"
                       onError={() => handleImageError(client.id)}
                       className="w-full h-full object-cover group-hover:scale-105 transition-all duration-300"
                     />
                   ) : (
-                    <img
+                    <PictureImage
                       src={client.logoUrl}
-                      alt={client.name}
+                      alt="Partner logo"
+                      width={client.width}
+                      height={client.height}
+                      loading="lazy"
                       onError={() => handleImageError(client.id)}
                       className="max-h-20 max-w-[85%] object-contain p-2 group-hover:scale-105 transition-all duration-300"
                     />

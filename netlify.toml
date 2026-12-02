@@ -122,6 +122,12 @@
   to = "/guides/mohre-labour-contract-rules-uae/"
   status = 301
 
+# Long-term cache headers for content-hashed Vite static assets
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
 # Fallback: Real 404 for non-existent URLs
 [[redirects]]
   from = "/*"

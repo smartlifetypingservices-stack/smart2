@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { BLOG_POSTS, BlogPost } from '../data/blogData';
 import { subscribeBlogPosts } from '../firebase/dbServices';
 import { handleSpaClick } from '../utils/navigation';
+import { PictureImage } from '../components/PictureImage';
 import { 
   BookOpen, 
   Search, 
@@ -123,9 +124,12 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onNavigate }) => {
                 onClick={(e) => handleSpaClick(e, () => handleReadGuide(post.slug))}
                 className="w-full h-36 overflow-hidden bg-slate-100 cursor-pointer relative block"
               >
-                <img 
-                  src={post.coverImage} 
-                  alt={post.title} 
+                <PictureImage
+                  src={post.coverImage}
+                  alt={post.title}
+                  width={1024}
+                  height={576}
+                  loading="lazy"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                 />
                 <span className="absolute top-2.5 left-2.5 bg-white/90 backdrop-blur-xs text-slate-800 text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded shadow-2xs border border-slate-200/60">

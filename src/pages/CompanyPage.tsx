@@ -7,6 +7,7 @@ import {
 import { BRANCHES_DATA } from '../data/branchesData';
 import { getWhatsAppLink } from '../config/whatsapp';
 import { trackAndOpenWhatsApp } from '../utils/whatsappTracker';
+import { PictureImage } from '../components/PictureImage';
 import { 
   Building2, 
   ShieldCheck, 
@@ -144,9 +145,11 @@ export const CompanyPage: React.FC = () => {
           {/* Card 1 — Chairman */}
           <div className="group flex flex-col bg-white hover:bg-slate-50 transition-colors border-r border-slate-100 last:border-r-0">
             <div className="aspect-[4/5] overflow-hidden bg-slate-100">
-              <img
+              <PictureImage
                 src="/images/team_abdurahiman.png"
                 alt="Abdurahiman Pookkat — Chairman"
+                width={892}
+                height={1024}
                 className="w-full h-full object-cover object-top grayscale group-hover:grayscale-0 scale-100 group-hover:scale-[1.03] transition-all duration-500"
                 loading="lazy"
               />
@@ -163,9 +166,11 @@ export const CompanyPage: React.FC = () => {
           {/* Card 2 — Founder & MD */}
           <div className="group flex flex-col bg-white hover:bg-slate-50 transition-colors border-r border-slate-100 last:border-r-0">
             <div className="aspect-[4/5] overflow-hidden bg-slate-100">
-              <img
+              <PictureImage
                 src="/images/team_rishad.png"
                 alt="Muhammed Rishad — Founder & Managing Director"
+                width={819}
+                height={1024}
                 className="w-full h-full object-cover object-top grayscale group-hover:grayscale-0 scale-100 group-hover:scale-[1.03] transition-all duration-500"
                 loading="lazy"
               />
@@ -182,9 +187,11 @@ export const CompanyPage: React.FC = () => {
           {/* Card 3 — Co-Founder Nizar */}
           <div className="group flex flex-col bg-white hover:bg-slate-50 transition-colors border-r border-slate-100 last:border-r-0">
             <div className="aspect-[4/5] overflow-hidden bg-slate-100">
-              <img
+              <PictureImage
                 src="/images/team_nizar.png"
                 alt="Mohamed Nizar — Co-Founder & Director"
+                width={681}
+                height={1024}
                 className="w-full h-full object-cover object-top grayscale group-hover:grayscale-0 scale-100 group-hover:scale-[1.03] transition-all duration-500"
                 loading="lazy"
               />
@@ -201,9 +208,11 @@ export const CompanyPage: React.FC = () => {
           {/* Card 4 — Co-Founder Rashid */}
           <div className="group flex flex-col bg-white hover:bg-slate-50 transition-colors">
             <div className="aspect-[4/5] overflow-hidden bg-slate-100">
-              <img
+              <PictureImage
                 src="/images/team_rashid.png"
                 alt="Rashid Padiyil Punnakkal — Co-Founder & Director"
+                width={819}
+                height={1024}
                 className="w-full h-full object-cover object-top grayscale group-hover:grayscale-0 scale-100 group-hover:scale-[1.03] transition-all duration-500"
                 loading="lazy"
               />

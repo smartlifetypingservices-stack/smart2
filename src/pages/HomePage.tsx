@@ -10,6 +10,7 @@ import { BLOG_POSTS, BlogPost } from '../data/blogData';
 import { ServiceItem, Branch } from '../types';
 import { subscribeServices, subscribeBranches, subscribeBlogPosts } from '../firebase/dbServices';
 import { handleSpaClick } from '../utils/navigation';
+import { PictureImage } from '../components/PictureImage';
 import { 
   ArrowRight, 
   CheckCircle2, 
@@ -419,9 +420,12 @@ export const HomePage: React.FC<HomePageProps> = ({
                   onClick={(e) => handleSpaClick(e, () => onNavigate('blog-article', post.slug))}
                   className="relative w-full h-44 sm:h-48 overflow-hidden bg-slate-100 shrink-0 block"
                 >
-                  <img
+                  <PictureImage
                     src={post.coverImage}
                     alt={post.title}
+                    width={1024}
+                    height={576}
+                    loading="lazy"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                   />
                   <span className="absolute top-3 left-3 bg-white/95 backdrop-blur-xs text-slate-900 text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-md shadow-2xs border border-slate-200/60">

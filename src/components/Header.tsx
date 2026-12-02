@@ -19,6 +19,7 @@ import {
 import { BRANCHES_DATA } from '../data/branchesData';
 import { Branch } from '../types';
 import { subscribeBranches } from '../firebase/dbServices';
+import { PictureImage } from './PictureImage';
 
 interface HeaderProps {
   currentPage: string;
@@ -187,9 +188,12 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate }) => {
           className="flex items-center gap-2 sm:gap-2.5 group text-left cursor-pointer focus:outline-none min-w-0 shrink"
         >
           <div className="w-8.5 h-8.5 sm:w-9 sm:h-9 rounded-lg bg-black flex items-center justify-center p-1 shadow-xs group-hover:bg-slate-800 transition-colors shrink-0">
-            <img
+            <PictureImage
               src="/images/clients/logo-png-trans-white.png"
               alt="Smart Life Logo"
+              width={3464}
+              height={3464}
+              loading="eager"
               className="w-full h-full object-contain"
             />
           </div>
