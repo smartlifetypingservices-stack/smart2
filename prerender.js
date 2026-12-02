@@ -94,7 +94,8 @@ async function runPrerender() {
       twitterTitle,
       twitterDescription,
       ogImage,
-      twitterImage
+      twitterImage,
+      jsonLd
     } = renderPage(route);
 
     let pageHtml = templateHtml;
@@ -190,6 +191,17 @@ async function runPrerender() {
 
     // Ensure no keywords meta tag exists in rendered static HTML
     pageHtml = pageHtml.replace(/<meta\s+name=["']keywords["'].*?\/?>\s*/gi, '');
+
+    // Inject server-rendered JSON-LD structured data into <head>
+    if (Array.isArray(jsonLd) && jsonLd.length > 0) {
+      const ldScripts = jsonLd
+        .map((schemaObj) => {
+          const safeJson = JSON.stringify(schemaObj).replace(/</g, '\\u003c');
+          return `  <script type="application/ld+json" data-seo-prerender="true">${safeJson}</script>`;
+        })
+        .join('\n');
+      pageHtml = pageHtml.replace('</head>', `${ldScripts}\n</head>`);
+    }
 
     // Insert Pre-rendered Content into root
     pageHtml = pageHtml.replace(

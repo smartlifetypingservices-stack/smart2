@@ -1,4 +1,17 @@
-import { SITE_DOMAIN, LOCAL_BUSINESS_SCHEMA, FAQ_SCHEMA, generateArticleSchema, generateBreadcrumbSchema } from '../data/seoData';
+import {
+  SITE_DOMAIN,
+  ORGANIZATION_SCHEMA,
+  WEBSITE_SCHEMA,
+  MAIN_BRANCH_SCHEMA,
+  AL_MAJAZ_BRANCH_SCHEMA,
+  LOCAL_BUSINESS_SCHEMA,
+  FAQ_SCHEMA,
+  generateServiceSchema,
+  generateServiceFaqSchema,
+  generateArticleSchema,
+  generateArticleFaqSchema,
+  generateBreadcrumbSchema
+} from '../data/seoData';
 import { BLOG_POSTS } from '../data/blogData';
 import { SERVICES_DATA } from '../data/servicesData';
 
@@ -108,7 +121,8 @@ export function getSeoConfigForPage(pageKey: string, articleSlug?: string): Page
         canonicalUrl: `${baseUrl}/`,
         ogType: 'website',
         jsonLd: [
-          LOCAL_BUSINESS_SCHEMA,
+          ORGANIZATION_SCHEMA,
+          WEBSITE_SCHEMA,
           generateBreadcrumbSchema([{ name: 'Home', url: `${baseUrl}/` }])
         ]
       };
@@ -121,17 +135,7 @@ export function getSeoConfigForPage(pageKey: string, articleSlug?: string): Page
         canonicalUrl: `${baseUrl}/services/`,
         ogType: 'website',
         jsonLd: [
-          {
-            "@context": "https://schema.org",
-            "@type": "GovernmentService",
-            "name": "Smart Life Government Typing Services Sharjah",
-            "serviceType": "Visa & Documentation Processing",
-            "provider": {
-              "@type": "LocalBusiness",
-              "name": "Smart Life Typing Services Sharjah"
-            },
-            "areaServed": "Sharjah & All Emirates, UAE"
-          },
+          ORGANIZATION_SCHEMA,
           generateBreadcrumbSchema([
             { name: 'Home', url: `${baseUrl}/` },
             { name: 'Services', url: `${baseUrl}/services/` }
@@ -153,18 +157,9 @@ export function getSeoConfigForPage(pageKey: string, articleSlug?: string): Page
         canonicalUrl: serviceUrl,
         ogType: 'service',
         jsonLd: [
-          {
-            "@context": "https://schema.org",
-            "@type": "GovernmentService",
-            "name": `${targetService.title} Sharjah`,
-            "serviceType": targetService.categoryLabel || "Government Typing Service",
-            "description": targetService.shortDesc,
-            "provider": {
-              "@type": "LocalBusiness",
-              "name": "Smart Life Typing Services Sharjah"
-            },
-            "areaServed": "Sharjah & All UAE Emirates"
-          },
+          ORGANIZATION_SCHEMA,
+          generateServiceSchema(targetService),
+          generateServiceFaqSchema(targetService),
           generateBreadcrumbSchema([
             { name: 'Home', url: `${baseUrl}/` },
             { name: 'Services', url: `${baseUrl}/services/` },
@@ -182,6 +177,7 @@ export function getSeoConfigForPage(pageKey: string, articleSlug?: string): Page
         canonicalUrl: `${baseUrl}/branches/`,
         ogType: 'place',
         jsonLd: [
+          ORGANIZATION_SCHEMA,
           LOCAL_BUSINESS_SCHEMA,
           generateBreadcrumbSchema([
             { name: 'Home', url: `${baseUrl}/` },
@@ -198,7 +194,8 @@ export function getSeoConfigForPage(pageKey: string, articleSlug?: string): Page
         canonicalUrl: `${baseUrl}/branches/abu-shagara/`,
         ogType: 'place',
         jsonLd: [
-          LOCAL_BUSINESS_SCHEMA,
+          ORGANIZATION_SCHEMA,
+          MAIN_BRANCH_SCHEMA,
           generateBreadcrumbSchema([
             { name: 'Home', url: `${baseUrl}/` },
             { name: 'Branches', url: `${baseUrl}/branches/` },
@@ -215,7 +212,8 @@ export function getSeoConfigForPage(pageKey: string, articleSlug?: string): Page
         canonicalUrl: `${baseUrl}/branches/al-majaz/`,
         ogType: 'place',
         jsonLd: [
-          LOCAL_BUSINESS_SCHEMA,
+          ORGANIZATION_SCHEMA,
+          AL_MAJAZ_BRANCH_SCHEMA,
           generateBreadcrumbSchema([
             { name: 'Home', url: `${baseUrl}/` },
             { name: 'Branches', url: `${baseUrl}/branches/` },
@@ -232,6 +230,7 @@ export function getSeoConfigForPage(pageKey: string, articleSlug?: string): Page
         canonicalUrl: `${baseUrl}/reviews/`,
         ogType: 'website',
         jsonLd: [
+          ORGANIZATION_SCHEMA,
           {
             "@context": "https://schema.org",
             "@type": "AggregateRating",
@@ -260,6 +259,7 @@ export function getSeoConfigForPage(pageKey: string, articleSlug?: string): Page
         canonicalUrl: `${baseUrl}/company/`,
         ogType: 'website',
         jsonLd: [
+          ORGANIZATION_SCHEMA,
           generateBreadcrumbSchema([
             { name: 'Home', url: `${baseUrl}/` },
             { name: 'About Us', url: `${baseUrl}/company/` }
@@ -275,6 +275,7 @@ export function getSeoConfigForPage(pageKey: string, articleSlug?: string): Page
         canonicalUrl: `${baseUrl}/guides/`,
         ogType: 'website',
         jsonLd: [
+          ORGANIZATION_SCHEMA,
           generateBreadcrumbSchema([
             { name: 'Home', url: `${baseUrl}/` },
             { name: 'Guides', url: `${baseUrl}/guides/` }
@@ -296,7 +297,9 @@ export function getSeoConfigForPage(pageKey: string, articleSlug?: string): Page
         canonicalUrl: articleUrl,
         ogType: 'article',
         jsonLd: [
+          ORGANIZATION_SCHEMA,
           generateArticleSchema(article),
+          generateArticleFaqSchema(),
           generateBreadcrumbSchema([
             { name: 'Home', url: `${baseUrl}/` },
             { name: 'Guides', url: `${baseUrl}/guides/` },
@@ -314,6 +317,7 @@ export function getSeoConfigForPage(pageKey: string, articleSlug?: string): Page
         canonicalUrl: `${baseUrl}/faq/`,
         ogType: 'website',
         jsonLd: [
+          ORGANIZATION_SCHEMA,
           FAQ_SCHEMA,
           generateBreadcrumbSchema([
             { name: 'Home', url: `${baseUrl}/` },
@@ -330,6 +334,7 @@ export function getSeoConfigForPage(pageKey: string, articleSlug?: string): Page
         canonicalUrl: `${baseUrl}/privacy-policy/`,
         ogType: 'website',
         jsonLd: [
+          ORGANIZATION_SCHEMA,
           generateBreadcrumbSchema([
             { name: 'Home', url: `${baseUrl}/` },
             { name: 'Privacy Policy', url: `${baseUrl}/privacy-policy/` }
@@ -417,9 +422,9 @@ export function updateDomMetadata(config: PageSeoConfig) {
     metaKeywords.remove();
   }
 
-  // 6. Dynamic JSON-LD Scripts
-  const existingDynamicLds = document.querySelectorAll('script[data-seo-dynamic="true"]');
-  existingDynamicLds.forEach(el => el.remove());
+  // 6. Dynamic JSON-LD Scripts (replace prerendered or previous dynamic scripts cleanly)
+  const existingLds = document.querySelectorAll('script[data-seo-prerender="true"], script[data-seo-dynamic="true"]');
+  existingLds.forEach(el => el.remove());
 
   if (config.jsonLd && config.jsonLd.length > 0) {
     config.jsonLd.forEach((schemaObj, idx) => {

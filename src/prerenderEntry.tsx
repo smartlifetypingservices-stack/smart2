@@ -26,6 +26,7 @@ export interface PrerenderResult {
   twitterDescription: string;
   ogImage: string;
   twitterImage: string;
+  jsonLd?: object[];
 }
 
 export function renderPage(route: string): PrerenderResult {
@@ -129,6 +130,7 @@ export function renderPage(route: string): PrerenderResult {
     twitterTitle: seoConfig.title,
     twitterDescription: seoConfig.description,
     ogImage: seoConfig.ogImage,
-    twitterImage: seoConfig.twitterImage
+    twitterImage: seoConfig.twitterImage,
+    jsonLd: seoConfig.jsonLd
   };
 }

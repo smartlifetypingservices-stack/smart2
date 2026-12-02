@@ -5,7 +5,6 @@ import { BRANCHES_DATA } from '../data/branchesData';
 import { Branch, ServiceItem } from '../types';
 import { getWhatsAppLink } from '../config/whatsapp';
 import { trackAndOpenWhatsApp } from '../utils/whatsappTracker';
-import { generateArticleSchema, generateBreadcrumbSchema, SITE_DOMAIN } from '../data/seoData';
 import { subscribeBlogPosts, subscribeServices, subscribeBranches } from '../firebase/dbServices';
 import { handleSpaClick } from '../utils/navigation';
 import { 
@@ -63,37 +62,6 @@ export const ArticlePage: React.FC<ArticlePageProps> = ({ articleSlug, onNavigat
   const linkedService = article.relatedServiceId 
     ? servicesList.find(s => s.id === article.relatedServiceId)
     : null;
-
-  // Structured Schema Injection (title and meta description managed centrally by seoManager)
-  useEffect(() => {
-    // 1. Dynamic JSON-LD Article Schema
-    const articleScript = document.createElement('script');
-    articleScript.type = 'application/ld+json';
-    articleScript.id = 'schema-article-page';
-    articleScript.text = JSON.stringify(generateArticleSchema(article));
-
-    // 2. Dynamic Breadcrumb Schema
-    const breadcrumbScript = document.createElement('script');
-    breadcrumbScript.type = 'application/ld+json';
-    breadcrumbScript.id = 'schema-breadcrumb-page';
-    breadcrumbScript.text = JSON.stringify(
-      generateBreadcrumbSchema([
-        { name: 'Home', url: `${SITE_DOMAIN}/` },
-        { name: 'Updates & Guides', url: `${SITE_DOMAIN}/#blog` },
-        { name: article.title, url: `${SITE_DOMAIN}/#guide/${article.slug}` }
-      ])
-    );
-
-    document.head.appendChild(articleScript);
-    document.head.appendChild(breadcrumbScript);
-
-    return () => {
-      const existingArticleSchema = document.getElementById('schema-article-page');
-      if (existingArticleSchema) existingArticleSchema.remove();
-      const existingBreadcrumb = document.getElementById('schema-breadcrumb-page');
-      if (existingBreadcrumb) existingBreadcrumb.remove();
-    };
-  }, [article]);
 
   const handleCopyLink = () => {
     const url = `${window.location.origin}/#guide/${article.slug}`;

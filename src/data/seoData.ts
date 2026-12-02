@@ -6,111 +6,124 @@ import { ServiceItem } from '../types';
 
 export const SITE_DOMAIN = 'https://smartlifetypingservices.com';
 
+export const SOCIAL_SAME_AS = [
+  'https://www.instagram.com/smart_life_services/',
+  'https://www.facebook.com/smartlifetyping'
+];
+
+export const ORGANIZATION_SCHEMA = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": `${SITE_DOMAIN}/#organization`,
+  "name": "Smart Life Typing Services",
+  "url": `${SITE_DOMAIN}/`,
+  "logo": `${SITE_DOMAIN}/images/clients/logo-Black.png`,
+  "sameAs": SOCIAL_SAME_AS
+};
+
+export const WEBSITE_SCHEMA = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": `${SITE_DOMAIN}/#website`,
+  "name": "Smart Life Typing Services",
+  "url": `${SITE_DOMAIN}/`,
+  "publisher": {
+    "@id": `${SITE_DOMAIN}/#organization`
+  }
+};
+
+const MAIN_BRANCH_ENTITY = {
+  "@type": "LocalBusiness",
+  "@id": `${SITE_DOMAIN}/branches/abu-shagara/#localbusiness`,
+  "name": "Smart Life Typing Services",
+  "alternateName": "Smart Life Typing Sharjah",
+  "url": `${SITE_DOMAIN}/branches/abu-shagara/`,
+  "logo": `${SITE_DOMAIN}/images/clients/logo-Black.png`,
+  "description": "Trusted UAE-based typing, visa, photo studio, and government services provider in Abu Shagara, Sharjah. Specialized in Family Visa, Medical Fitness, Emirates ID, SEWA, MoHRE, Attestation, and Indian Passport services.",
+  "telephone": "+971551585570",
+  "sameAs": SOCIAL_SAME_AS,
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Mirza Building, Shop No 3, Bu Shaghara, Hay Al Qasimiah",
+    "addressLocality": "Sharjah",
+    "addressRegion": "Sharjah",
+    "addressCountry": "AE"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 25.3352176,
+    "longitude": 55.3924718
+  },
+  "hasMap": "https://www.google.com/maps?cid=5983699994531769075",
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "4.9",
+    "reviewCount": "148",
+    "bestRating": "5",
+    "worstRating": "1"
+  },
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+      "opens": "09:00",
+      "closes": "23:00"
+    }
+  ],
+  "areaServed": {
+    "@type": "AdministrativeArea",
+    "name": "Sharjah"
+  },
+  "priceRange": "$$"
+};
+
+// Al Majaz shop number, telephone, opening hours and hasMap are [FILL] and omitted until provided.
+const AL_MAJAZ_BRANCH_ENTITY = {
+  "@type": "LocalBusiness",
+  "@id": `${SITE_DOMAIN}/branches/al-majaz/#localbusiness`,
+  "name": "Smart Life Typing Services - Al Majaz 1",
+  "url": `${SITE_DOMAIN}/branches/al-majaz/`,
+  "sameAs": SOCIAL_SAME_AS,
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Safeer Building, Al Majaz 1",
+    "addressLocality": "Sharjah",
+    "addressRegion": "Sharjah",
+    "addressCountry": "AE"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 25.342803,
+    "longitude": 55.3862164
+  },
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "4.9",
+    "reviewCount": "92",
+    "bestRating": "5",
+    "worstRating": "1"
+  },
+  "areaServed": {
+    "@type": "AdministrativeArea",
+    "name": "Sharjah"
+  }
+};
+
+export const MAIN_BRANCH_SCHEMA = {
+  "@context": "https://schema.org",
+  ...MAIN_BRANCH_ENTITY
+};
+
+export const AL_MAJAZ_BRANCH_SCHEMA = {
+  "@context": "https://schema.org",
+  ...AL_MAJAZ_BRANCH_ENTITY
+};
+
 export const LOCAL_BUSINESS_SCHEMA = {
   "@context": "https://schema.org",
   "@graph": [
-    {
-      "@type": "LocalBusiness",
-      "@id": `${SITE_DOMAIN}/branches/abu-shagara/`,
-      "name": "Smart Life Typing & Studio - Abu Shagara Main Branch",
-      "alternateName": "Smart Life Typing Sharjah",
-      "url": `${SITE_DOMAIN}/branches/abu-shagara/`,
-      "logo": `${SITE_DOMAIN}/logo.png`,
-      "description": "Trusted UAE-based typing, visa, photo studio, and government services provider in Abu Shagara, Sharjah. Specialized in Family Visa, Medical Fitness, Emirates ID, SEWA, MoHRE, Attestation, and Indian Passport services.",
-      "telephone": "+971-55-158-5570",
-      "sameAs": [
-        "https://share.google/RoOf22nDXMTzvu44F"
-      ],
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "Shop No. 3, Mirza Building, 14 Salem Bin Omair Street, Abu Shagara",
-        "addressLocality": "Abu Shagara",
-        "addressRegion": "Sharjah",
-        "postalCode": "61168",
-        "addressCountry": "AE"
-      },
-      "geo": {
-        "@type": "GeoCoordinates",
-        "latitude": 25.3463,
-        "longitude": 55.3864
-      },
-      "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": "4.9",
-        "reviewCount": "148",
-        "bestRating": "5",
-        "worstRating": "1"
-      },
-      "openingHoursSpecification": [
-        {
-          "@type": "OpeningHoursSpecification",
-          "dayOfWeek": ["Saturday", "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"],
-          "opens": "09:00",
-          "closes": "23:00"
-        },
-        {
-          "@type": "OpeningHoursSpecification",
-          "dayOfWeek": ["Friday"],
-          "opens": "09:00",
-          "closes": "12:00"
-        },
-        {
-          "@type": "OpeningHoursSpecification",
-          "dayOfWeek": ["Friday"],
-          "opens": "16:00",
-          "closes": "23:00"
-        }
-      ],
-      "areaServed": [
-        { "@type": "AdministrativeArea", "name": "Sharjah" },
-        { "@type": "AdministrativeArea", "name": "Dubai" },
-        { "@type": "AdministrativeArea", "name": "Abu Dhabi" },
-        { "@type": "AdministrativeArea", "name": "Ajman" },
-        { "@type": "AdministrativeArea", "name": "Ras Al Khaimah" },
-        { "@type": "AdministrativeArea", "name": "Fujairah" },
-        { "@type": "AdministrativeArea", "name": "Umm Al Quwain" }
-      ],
-      "priceRange": "$$"
-    },
-    {
-      "@type": "LocalBusiness",
-      "@id": `${SITE_DOMAIN}/branches/al-majaz/`,
-      "name": "Smart Life Typing & Studio - Al Majaz Branch",
-      "url": `${SITE_DOMAIN}/branches/al-majaz/`,
-      "telephone": "+971-50-229-0133",
-      "sameAs": [
-        "https://share.google/rIhEXUZKW3lbeGl2o"
-      ],
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "Safeer Building, Shop No. 2, Al Majaz 1",
-        "addressLocality": "Al Majaz 1",
-        "addressRegion": "Sharjah",
-        "postalCode": "61168",
-        "addressCountry": "AE"
-      },
-      "geo": {
-        "@type": "GeoCoordinates",
-        "latitude": 25.3375,
-        "longitude": 55.3812
-      },
-      "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": "4.9",
-        "reviewCount": "92",
-        "bestRating": "5",
-        "worstRating": "1"
-      },
-      "openingHoursSpecification": [
-        {
-          "@type": "OpeningHoursSpecification",
-          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-          "opens": "08:00",
-          "closes": "20:00"
-        }
-      ],
-      "areaServed": "Sharjah"
-    }
+    MAIN_BRANCH_ENTITY,
+    AL_MAJAZ_BRANCH_ENTITY
   ]
 };
 
@@ -141,11 +154,11 @@ export function generateArticleSchema(post: BlogPost) {
     },
     "publisher": {
       "@type": "Organization",
-      "name": "Smart Life Typing Services Sharjah",
+      "name": "Smart Life Typing Services",
       "url": `${SITE_DOMAIN}/`,
       "logo": {
         "@type": "ImageObject",
-        "url": `${SITE_DOMAIN}/logo.png`
+        "url": `${SITE_DOMAIN}/images/clients/logo-Black.png`
       }
     },
     "mainEntityOfPage": {
@@ -162,36 +175,75 @@ export function generateArticleSchema(post: BlogPost) {
   };
 }
 
-export function generateGovernmentServiceSchema(service: ServiceItem) {
+export function generateServiceSchema(service: ServiceItem) {
   return {
     "@context": "https://schema.org",
-    "@type": "GovernmentService",
-    "@id": `${SITE_DOMAIN}/services/${service.id}/`,
-    "name": `${service.title} Sharjah`,
+    "@type": "Service",
+    "@id": `${SITE_DOMAIN}/services/${service.id}/#service`,
+    "name": service.title,
     "serviceType": service.categoryLabel || "Government Typing & Documentation",
     "description": service.shortDesc,
+    "url": `${SITE_DOMAIN}/services/${service.id}/`,
     "provider": {
-      "@type": "LocalBusiness",
-      "name": "Smart Life Typing Services Sharjah",
-      "telephone": "+971-55-158-5570",
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Sharjah",
-        "addressCountry": "AE"
+      "@type": "Organization",
+      "@id": `${SITE_DOMAIN}/#organization`,
+      "name": "Smart Life Typing Services",
+      "url": `${SITE_DOMAIN}/`
+    },
+    "areaServed": [
+      { "@type": "AdministrativeArea", "name": "Sharjah" },
+      { "@type": "Country", "name": "United Arab Emirates" }
+    ]
+  };
+}
+
+export function generateServiceFaqSchema(service: ServiceItem) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": `Can I apply for ${service.title} completely online?`,
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes! You can send your clear document scans directly to our WhatsApp. Our team will handle the typing and email/WhatsApp you the official application receipt."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": `How long does approval take for ${service.title}?`,
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": `Standard official processing time is ${service.processingTime}. Express processing options are available upon request.`
+        }
       }
-    },
-    "areaServed": {
-      "@type": "AdministrativeArea",
-      "name": "Sharjah & All UAE Emirates"
-    },
-    "termsOfService": `${SITE_DOMAIN}/services/${service.id}/`,
-    "serviceOutput": service.title,
-    "offers": {
-      "@type": "Offer",
-      "price": "Contact for Official Typing Fees",
-      "priceCurrency": "AED",
-      "availability": "https://schema.org/InStock"
-    }
+    ]
+  };
+}
+
+export function generateArticleFaqSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Can I complete this typing process online?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, send your scanned documents directly to Smart Life Typing via WhatsApp for online verification and typing."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How long does approval take in Sharjah?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Standard processing takes 24 to 48 hours for ICP residence permits and 1 to 3 working days for MoFA attestations."
+        }
+      }
+    ]
   };
 }
 

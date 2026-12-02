@@ -4,7 +4,6 @@ import { SERVICES_DATA } from '../data/servicesData';
 import { BRANCHES_DATA } from '../data/branchesData';
 import { getWhatsAppLink } from '../config/whatsapp';
 import { trackAndOpenWhatsApp } from '../utils/whatsappTracker';
-import { generateGovernmentServiceSchema, generateBreadcrumbSchema, SITE_DOMAIN } from '../data/seoData';
 import { subscribeServices } from '../firebase/dbServices';
 import { handleSpaClick, getRelatedServicesList, getMatchingGuideForService } from '../utils/navigation';
 import {
@@ -47,37 +46,6 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ serviceId,
   const service = services.find(s => s.id === serviceId) || services[0];
   const relatedServices = getRelatedServicesList(services, service, 3);
   const matchingGuide = getMatchingGuideForService(service.id);
-
-  // Structured Schema Injection (title and meta description managed centrally by seoManager)
-  useEffect(() => {
-    // Inject JSON-LD GovernmentService Schema
-    const serviceScript = document.createElement('script');
-    serviceScript.type = 'application/ld+json';
-    serviceScript.id = 'schema-service-page';
-    serviceScript.text = JSON.stringify(generateGovernmentServiceSchema(service));
-
-    // Inject Breadcrumb Schema
-    const breadcrumbScript = document.createElement('script');
-    breadcrumbScript.type = 'application/ld+json';
-    breadcrumbScript.id = 'schema-breadcrumb-service';
-    breadcrumbScript.text = JSON.stringify(
-      generateBreadcrumbSchema([
-        { name: 'Home', url: `${SITE_DOMAIN}/` },
-        { name: 'Services Catalog', url: `${SITE_DOMAIN}/#services` },
-        { name: service.title, url: `${SITE_DOMAIN}/#service/${service.id}` }
-      ])
-    );
-
-    document.head.appendChild(serviceScript);
-    document.head.appendChild(breadcrumbScript);
-
-    return () => {
-      const existingServiceSchema = document.getElementById('schema-service-page');
-      if (existingServiceSchema) existingServiceSchema.remove();
-      const existingBreadcrumb = document.getElementById('schema-breadcrumb-service');
-      if (existingBreadcrumb) existingBreadcrumb.remove();
-    };
-  }, [service]);
 
   const handleCopyChecklist = () => {
     const checklistText = `Required Documents for ${service.title}:\n\n` + 
