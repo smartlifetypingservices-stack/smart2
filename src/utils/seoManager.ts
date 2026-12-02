@@ -31,6 +31,64 @@ export const PAGE_SHARE_IMAGES = {
   faq: DEFAULT_OG_IMAGE
 };
 
+const SERVICE_SEO_META: Record<string, { title: string; description: string }> = {
+  'family-visa': {
+    title: 'Family Visa Services in Sharjah | Smart Life',
+    description: 'Apply for a new or renewed UAE family visa with Smart Life. We check your documents and handle the typing and filing in Sharjah.'
+  },
+  'tourist-visit-visa': {
+    title: 'UAE Tourist and Visit Visa in Sharjah | Smart Life',
+    description: 'Get a UAE tourist or visit visa through Smart Life. Document checklist, typing and application support in Sharjah.'
+  },
+  'labour-visa': {
+    title: 'Labour Visa and MoHRE Contracts | Smart Life',
+    description: 'Labour visa applications and MoHRE contract typing for companies and employees in Sharjah. Message us to confirm your documents.'
+  },
+  'indian-passport-renewal': {
+    title: 'Indian Passport Renewal in Sharjah | Smart Life',
+    description: 'Renew your Indian passport in the UAE with a clear document checklist and step-by-step help from Smart Life in Sharjah.'
+  },
+  'certificate-attestation': {
+    title: 'MOFA Certificate Attestation in Sharjah | Smart Life',
+    description: 'Degree, marriage, birth and commercial certificate attestation, including MOFA and embassy attestation, at Smart Life in Sharjah.'
+  },
+  'emirates-id-typing': {
+    title: 'Emirates ID Typing in Sharjah | Smart Life',
+    description: 'Emirates ID new, renewal and replacement typing and filing in Sharjah. Message Smart Life to confirm the documents you need.'
+  },
+  'company-setup-pro': {
+    title: 'Company Setup and PRO Services Sharjah | Smart Life',
+    description: 'Business setup paperwork and PRO support for new and existing companies in Sharjah. Talk to the Smart Life team.'
+  },
+  'saudi-visa-typing': {
+    title: 'Saudi Visa Typing in Sharjah | Smart Life',
+    description: 'Saudi visa application typing for UAE residents, with a document checklist and support from Smart Life in Sharjah.'
+  },
+  'police-clearance-certificate': {
+    title: 'Police Clearance Certificate Help | Smart Life',
+    description: 'Help applying for a police clearance certificate in Sharjah, with a document check before you apply. Smart Life Typing Services.'
+  }
+};
+
+const GUIDE_SEO_META: Record<string, { title: string; description: string }> = {
+  'sharjah-family-visa-renewal-guide': {
+    title: 'Family Visa Renewal in Sharjah: Step by Step',
+    description: 'How to renew a UAE family visa in Sharjah: the documents you need, the steps, and how Smart Life can help.'
+  },
+  'uae-certificate-attestation-guide': {
+    title: 'UAE Certificate Attestation Guide | Smart Life',
+    description: 'A simple guide to UAE certificate attestation: MOFA steps, documents needed and processing time, from Smart Life.'
+  },
+  'indian-passport-renewal-uae-consular-guide': {
+    title: 'Indian Passport Renewal in the UAE: Full Guide',
+    description: 'Indian passport renewal in the UAE explained: documents, appointment steps and tips from the Smart Life team in Sharjah.'
+  },
+  'mohre-labour-contract-rules-uae': {
+    title: 'MoHRE Labour Contract Rules in the UAE | Smart Life',
+    description: 'Understand MoHRE labour contract rules in the UAE: what the contract must include and how Smart Life can type and file it.'
+  }
+};
+
 export function getSeoConfigForPage(pageKey: string, articleSlug?: string): PageSeoConfig {
   const baseUrl = SITE_DOMAIN;
 
@@ -45,8 +103,8 @@ export function getSeoConfigForPage(pageKey: string, articleSlug?: string): Page
   switch (pageKey) {
     case 'home':
       pageData = {
-        title: 'Smart Life Typing Services Sharjah | Family Visa, Emirates ID & MoHRE',
-        description: 'Approved UAE government typing center in Abu Shagara & Al Majaz 1, Sharjah. Specialized in Family Residence Visas, Emirates ID, MoHRE Contracts, Golden Visa, Certificate Attestation & Passport Renewal.',
+        title: 'Best Typing Center in Sharjah | Smart Life Typing Services',
+        description: 'Looking for the best typing center in Sharjah? Visit Smart Life for UAE visa, Emirates ID and typing services in Abu Shagara & Al Majaz 1.',
         canonicalUrl: `${baseUrl}/`,
         ogType: 'website',
         jsonLd: [
@@ -58,8 +116,8 @@ export function getSeoConfigForPage(pageKey: string, articleSlug?: string): Page
 
     case 'services':
       pageData = {
-        title: 'Government Typing Services & Visa Fee Checklist | Smart Life Sharjah',
-        description: 'Complete list of official government typing services in Sharjah: Family Visa Stamping, Tourist Visa, MoHRE Labour Contracts, Golden Visa Applications, MoFA Attestation, & Alhind Indian Passport Renewal.',
+        title: 'Government & Typing Services in Sharjah | Smart Life',
+        description: 'Explore family visa, tourist visa, Emirates ID, attestation, passport renewal and PRO services at Smart Life Typing Services.',
         canonicalUrl: `${baseUrl}/services/`,
         ogType: 'website',
         jsonLd: [
@@ -84,8 +142,9 @@ export function getSeoConfigForPage(pageKey: string, articleSlug?: string): Page
 
     case 'service-detail': {
       const targetService = SERVICES_DATA.find(s => s.id === articleSlug) || SERVICES_DATA[0];
-      const serviceTitle = `${targetService.title} Sharjah | Smart Life Typing`;
-      const serviceDesc = `${targetService.shortDesc} Fast typing & document processing in Sharjah. ${targetService.requiredDocuments.length} key required documents. Official processing time: ${targetService.processingTime}.`;
+      const serviceMeta = SERVICE_SEO_META[targetService.id];
+      const serviceTitle = serviceMeta ? serviceMeta.title : `${targetService.title} | Smart Life`;
+      const serviceDesc = serviceMeta ? serviceMeta.description : targetService.shortDesc;
       const serviceUrl = `${baseUrl}/services/${targetService.id}/`;
 
       pageData = {
@@ -118,8 +177,8 @@ export function getSeoConfigForPage(pageKey: string, articleSlug?: string): Page
 
     case 'branches':
       pageData = {
-        title: 'Sharjah Branch Locations & Contact Details | Smart Life Typing',
-        description: 'Visit our customer service counters in Abu Shagara (Mirza Building) and Al Majaz 1 (Safeer Building), Sharjah. Abu Shagara: All Days (No Holiday) | Al Majaz: All Days Except Sunday.',
+        title: 'Smart Life Branches: Abu Shagara and Al Majaz 1',
+        description: 'Find Smart Life Typing Services in Abu Shagara and Al Majaz 1, Sharjah. See addresses, opening hours and how to contact each branch.',
         canonicalUrl: `${baseUrl}/branches/`,
         ogType: 'place',
         jsonLd: [
@@ -134,8 +193,8 @@ export function getSeoConfigForPage(pageKey: string, articleSlug?: string): Page
 
     case 'branch-abu-shagara':
       pageData = {
-        title: 'Smart Life Typing & Studio Abu Shagara Main Branch | Sharjah UAE',
-        description: 'Shop No. 3, Mirza Building, 14 Salem Bin Omair Street, Abu Shagara, Sharjah. Working Hours: 9:00 AM – 11:00 PM All Days. Call or WhatsApp +971 55 158 5570.',
+        title: 'Typing Center in Abu Shagara, Sharjah | Smart Life',
+        description: 'Smart Life at Mirza Building, Shop 3, Abu Shagara. Visa, Emirates ID, attestation and passport help. Message us on WhatsApp.',
         canonicalUrl: `${baseUrl}/branches/abu-shagara/`,
         ogType: 'place',
         jsonLd: [
@@ -151,8 +210,8 @@ export function getSeoConfigForPage(pageKey: string, articleSlug?: string): Page
 
     case 'branch-al-majaz':
       pageData = {
-        title: 'Smart Life Typing & Studio Al Majaz Branch | Sharjah UAE',
-        description: 'Safeer Building, Shop No. 2, Al Majaz 1, Sharjah. Working Hours: 8:00 AM – 8:00 PM (Monday-Saturday). Call or WhatsApp +971 50 229 0133.',
+        title: 'Typing Center in Al Majaz, Sharjah | Smart Life',
+        description: 'Smart Life at Safeer Building, Al Majaz 1, near Majaz Waterfront. Visa, Emirates ID and attestation help in Sharjah.',
         canonicalUrl: `${baseUrl}/branches/al-majaz/`,
         ogType: 'place',
         jsonLd: [
@@ -168,8 +227,8 @@ export function getSeoConfigForPage(pageKey: string, articleSlug?: string): Page
 
     case 'reviews':
       pageData = {
-        title: '240+ Verified 5-Star Google Reviews | Smart Life Typing Sharjah',
-        description: 'Read real verified customer reviews and 4.9-star ratings for Smart Life Typing Services in Sharjah. See why 10,000+ residents trust us for fast visa and document clearances.',
+        title: 'Customer Reviews | Smart Life Typing Services',
+        description: 'Read what customers say about Smart Life Typing Services in Sharjah. 4.9 stars on Google from over 200 reviews.',
         canonicalUrl: `${baseUrl}/reviews/`,
         ogType: 'website',
         jsonLd: [
@@ -196,8 +255,8 @@ export function getSeoConfigForPage(pageKey: string, articleSlug?: string): Page
 
     case 'company':
       pageData = {
-        title: 'About Smart Life Typing Services | Official Government Partner Sharjah',
-        description: 'Learn about Smart Life Typing Services in Sharjah, UAE. Over 10 years of professional government document typing, legal translation, and visa clearances.',
+        title: 'About Smart Life Typing Services, Sharjah',
+        description: 'Meet Smart Life Typing Services, a Sharjah team helping individuals, families and businesses with UAE government services.',
         canonicalUrl: `${baseUrl}/company/`,
         ogType: 'website',
         jsonLd: [
@@ -211,8 +270,8 @@ export function getSeoConfigForPage(pageKey: string, articleSlug?: string): Page
 
     case 'blog':
       pageData = {
-        title: 'UAE Visa Rules & Government Guides 2026 | Smart Life Typing',
-        description: 'Official guides and updates on Sharjah Family Residence Visa, Golden Visa rules, MoHRE Labour Contracts, Certificate Attestation, and Indian Passport Renewal.',
+        title: 'UAE Visa and Documentation Guides | Smart Life',
+        description: 'Step-by-step guides on UAE family visas, attestation, passport renewal and MoHRE contracts from Smart Life Typing Services.',
         canonicalUrl: `${baseUrl}/guides/`,
         ogType: 'website',
         jsonLd: [
@@ -227,8 +286,9 @@ export function getSeoConfigForPage(pageKey: string, articleSlug?: string): Page
     case 'blog-article': {
       const article = BLOG_POSTS.find(p => p.slug === articleSlug) || BLOG_POSTS[0];
       const articleUrl = `${baseUrl}/guides/${article.slug}/`;
-      const articleTitle = `${article.title} | Smart Life Guide`;
-      const articleDesc = article.summary;
+      const guideMeta = GUIDE_SEO_META[article.slug];
+      const articleTitle = guideMeta ? guideMeta.title : `${article.title} | Smart Life`;
+      const articleDesc = guideMeta ? guideMeta.description : article.summary;
 
       pageData = {
         title: articleTitle,
@@ -249,8 +309,8 @@ export function getSeoConfigForPage(pageKey: string, articleSlug?: string): Page
 
     case 'faq':
       pageData = {
-        title: 'Frequently Asked Questions & Answers | Smart Life Typing Sharjah',
-        description: 'Find clear answers to common questions on Sharjah family visa salary limits, medical fitness typing times, Emirates ID processing, MoFA attestation, and branch timings.',
+        title: 'FAQs: UAE Visa and Typing Services | Smart Life',
+        description: 'Answers to common questions about UAE visas, Emirates ID, attestation and passport renewal at Smart Life Typing Services.',
         canonicalUrl: `${baseUrl}/faq/`,
         ogType: 'website',
         jsonLd: [
@@ -265,8 +325,8 @@ export function getSeoConfigForPage(pageKey: string, articleSlug?: string): Page
 
     case 'privacy':
       pageData = {
-        title: 'Privacy Policy | Smart Life Typing Services Sharjah',
-        description: 'Read the privacy policy of Smart Life Typing Services in Sharjah, UAE. Information on user data protection and privacy compliance.',
+        title: 'Privacy Policy | Smart Life Typing Services',
+        description: 'How Smart Life Typing Services collects and uses your information. Read our privacy policy.',
         canonicalUrl: `${baseUrl}/privacy-policy/`,
         ogType: 'website',
         jsonLd: [
@@ -280,8 +340,8 @@ export function getSeoConfigForPage(pageKey: string, articleSlug?: string): Page
 
     default:
       pageData = {
-        title: 'Smart Life Typing Services Sharjah | Family Visa & Government Documentation',
-        description: 'Trusted UAE typing and visa center in Sharjah.',
+        title: 'Best Typing Center in Sharjah | Smart Life Typing Services',
+        description: 'Looking for the best typing center in Sharjah? Visit Smart Life for UAE visa, Emirates ID and typing services in Abu Shagara & Al Majaz 1.',
         canonicalUrl: `${baseUrl}/`,
         ogType: 'website'
       };

@@ -75,6 +75,13 @@ async function runPrerender() {
 
   console.log(`📄 Pre-rendering ${routes.length} static HTML pages...`);
 
+  const escapeHtml = (value) =>
+    String(value ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+
   for (const route of routes) {
     const {
       html,
@@ -94,22 +101,22 @@ async function runPrerender() {
 
     // Update Page Title
     if (title) {
-      pageHtml = pageHtml.replace(/<title>.*?<\/title>/, `<title>${title}</title>`);
+      pageHtml = pageHtml.replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeHtml(title)}</title>`);
     }
 
     // Update Meta Description
     if (description) {
       pageHtml = pageHtml.replace(
-        /<meta\s+name=["']description["']\s+content=["'].*?["']\s*\/?>/i,
-        `<meta name="description" content="${description.replace(/"/g, '&quot;')}" />`
+        /<meta\s+name=["']description["']\s+content=["'][\s\S]*?["']\s*\/?>/i,
+        `<meta name="description" content="${escapeHtml(description)}" />`
       );
     }
 
     // Update Self-Referencing Canonical
     if (canonical) {
       pageHtml = pageHtml.replace(
-        /<link\s+rel=["']canonical["']\s+href=["'].*?["']\s*\/?>/i,
-        `<link rel="canonical" href="${canonical}" />`
+        /<link\s+rel=["']canonical["']\s+href=["'][\s\S]*?["']\s*\/?>/i,
+        `<link rel="canonical" href="${escapeHtml(canonical)}" />`
       );
     }
 
@@ -117,8 +124,8 @@ async function runPrerender() {
     const finalOgTitle = ogTitle || title;
     if (finalOgTitle) {
       pageHtml = pageHtml.replace(
-        /<meta\s+property=["']og:title["']\s+content=["'].*?["']\s*\/?>/i,
-        `<meta property="og:title" content="${finalOgTitle.replace(/"/g, '&quot;')}" />`
+        /<meta\s+property=["']og:title["']\s+content=["'][\s\S]*?["']\s*\/?>/i,
+        `<meta property="og:title" content="${escapeHtml(finalOgTitle)}" />`
       );
     }
 
@@ -126,8 +133,8 @@ async function runPrerender() {
     const finalOgDesc = ogDescription || description;
     if (finalOgDesc) {
       pageHtml = pageHtml.replace(
-        /<meta\s+property=["']og:description["']\s+content=["'].*?["']\s*\/?>/i,
-        `<meta property="og:description" content="${finalOgDesc.replace(/"/g, '&quot;')}" />`
+        /<meta\s+property=["']og:description["']\s+content=["'][\s\S]*?["']\s*\/?>/i,
+        `<meta property="og:description" content="${escapeHtml(finalOgDesc)}" />`
       );
     }
 
@@ -136,13 +143,13 @@ async function runPrerender() {
     if (finalOgUrl) {
       if (/<meta\s+property=["']og:url["']/i.test(pageHtml)) {
         pageHtml = pageHtml.replace(
-          /<meta\s+property=["']og:url["']\s+content=["'].*?["']\s*\/?>/i,
-          `<meta property="og:url" content="${finalOgUrl}" />`
+          /<meta\s+property=["']og:url["']\s+content=["'][\s\S]*?["']\s*\/?>/i,
+          `<meta property="og:url" content="${escapeHtml(finalOgUrl)}" />`
         );
       } else {
         pageHtml = pageHtml.replace(
-          /(<link\s+rel=["']canonical["'].*?>)/i,
-          `<meta property="og:url" content="${finalOgUrl}" />\n  $1`
+          /(<link\s+rel=["']canonical["'][\s\S]*?>)/i,
+          `<meta property="og:url" content="${escapeHtml(finalOgUrl)}" />\n  $1`
         );
       }
     }
@@ -150,8 +157,8 @@ async function runPrerender() {
     // Update OpenGraph Image if provided
     if (ogImage) {
       pageHtml = pageHtml.replace(
-        /<meta\s+property=["']og:image["']\s+content=["'].*?["']\s*\/?>/i,
-        `<meta property="og:image" content="${ogImage}" />`
+        /<meta\s+property=["']og:image["']\s+content=["'][\s\S]*?["']\s*\/?>/i,
+        `<meta property="og:image" content="${escapeHtml(ogImage)}" />`
       );
     }
 
@@ -159,8 +166,8 @@ async function runPrerender() {
     const finalTwitterTitle = twitterTitle || title;
     if (finalTwitterTitle) {
       pageHtml = pageHtml.replace(
-        /<meta\s+name=["']twitter:title["']\s+content=["'].*?["']\s*\/?>/i,
-        `<meta name="twitter:title" content="${finalTwitterTitle.replace(/"/g, '&quot;')}" />`
+        /<meta\s+name=["']twitter:title["']\s+content=["'][\s\S]*?["']\s*\/?>/i,
+        `<meta name="twitter:title" content="${escapeHtml(finalTwitterTitle)}" />`
       );
     }
 
@@ -168,16 +175,16 @@ async function runPrerender() {
     const finalTwitterDesc = twitterDescription || description;
     if (finalTwitterDesc) {
       pageHtml = pageHtml.replace(
-        /<meta\s+name=["']twitter:description["']\s+content=["'].*?["']\s*\/?>/i,
-        `<meta name="twitter:description" content="${finalTwitterDesc.replace(/"/g, '&quot;')}" />`
+        /<meta\s+name=["']twitter:description["']\s+content=["'][\s\S]*?["']\s*\/?>/i,
+        `<meta name="twitter:description" content="${escapeHtml(finalTwitterDesc)}" />`
       );
     }
 
     // Update Twitter Image if provided
     if (twitterImage) {
       pageHtml = pageHtml.replace(
-        /<meta\s+name=["']twitter:image["']\s+content=["'].*?["']\s*\/?>/i,
-        `<meta name="twitter:image" content="${twitterImage}" />`
+        /<meta\s+name=["']twitter:image["']\s+content=["'][\s\S]*?["']\s*\/?>/i,
+        `<meta name="twitter:image" content="${escapeHtml(twitterImage)}" />`
       );
     }
 

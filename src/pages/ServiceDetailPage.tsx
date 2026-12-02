@@ -44,20 +44,8 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ serviceId,
   const service = services.find(s => s.id === serviceId) || services[0];
   const relatedServices = services.filter(s => s.id !== service.id && s.category === service.category).slice(0, 3);
 
-  // SEO Dynamic Meta Tags & Structured Schema Injection
+  // Structured Schema Injection (title and meta description managed centrally by seoManager)
   useEffect(() => {
-    const originalTitle = document.title;
-    document.title = `${service.title} Sharjah | Smart Life Government Typing`;
-
-    let metaDesc = document.querySelector('meta[name="description"]');
-    if (!metaDesc) {
-      metaDesc = document.createElement('meta');
-      metaDesc.setAttribute('name', 'description');
-      document.head.appendChild(metaDesc);
-    }
-    const previousDesc = metaDesc.getAttribute('content') || '';
-    metaDesc.setAttribute('content', `${service.shortDesc} Official processing time: ${service.processingTime}. Key documents: ${service.requiredDocuments.join(', ')}.`);
-
     // Inject JSON-LD GovernmentService Schema
     const serviceScript = document.createElement('script');
     serviceScript.type = 'application/ld+json';
@@ -80,8 +68,6 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ serviceId,
     document.head.appendChild(breadcrumbScript);
 
     return () => {
-      document.title = originalTitle;
-      if (metaDesc) metaDesc.setAttribute('content', previousDesc);
       const existingServiceSchema = document.getElementById('schema-service-page');
       if (existingServiceSchema) existingServiceSchema.remove();
       const existingBreadcrumb = document.getElementById('schema-breadcrumb-service');

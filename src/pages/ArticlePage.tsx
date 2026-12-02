@@ -63,29 +63,15 @@ export const ArticlePage: React.FC<ArticlePageProps> = ({ articleSlug, onNavigat
     ? servicesList.find(s => s.id === article.relatedServiceId)
     : null;
 
-  // SEO, GEO, and AEO Dynamic Meta Tags & Schema Injection
+  // Structured Schema Injection (title and meta description managed centrally by seoManager)
   useEffect(() => {
-    // 1. Dynamic Document Title
-    const originalTitle = document.title;
-    document.title = `${article.title} | Smart Life Typing Sharjah`;
-
-    // 2. Dynamic Meta Description
-    let metaDesc = document.querySelector('meta[name="description"]');
-    if (!metaDesc) {
-      metaDesc = document.createElement('meta');
-      metaDesc.setAttribute('name', 'description');
-      document.head.appendChild(metaDesc);
-    }
-    const previousDesc = metaDesc.getAttribute('content') || '';
-    metaDesc.setAttribute('content', article.summary);
-
-    // 3. Dynamic JSON-LD Article Schema
+    // 1. Dynamic JSON-LD Article Schema
     const articleScript = document.createElement('script');
     articleScript.type = 'application/ld+json';
     articleScript.id = 'schema-article-page';
     articleScript.text = JSON.stringify(generateArticleSchema(article));
 
-    // 4. Dynamic Breadcrumb Schema
+    // 2. Dynamic Breadcrumb Schema
     const breadcrumbScript = document.createElement('script');
     breadcrumbScript.type = 'application/ld+json';
     breadcrumbScript.id = 'schema-breadcrumb-page';
@@ -101,8 +87,6 @@ export const ArticlePage: React.FC<ArticlePageProps> = ({ articleSlug, onNavigat
     document.head.appendChild(breadcrumbScript);
 
     return () => {
-      document.title = originalTitle;
-      if (metaDesc) metaDesc.setAttribute('content', previousDesc);
       const existingArticleSchema = document.getElementById('schema-article-page');
       if (existingArticleSchema) existingArticleSchema.remove();
       const existingBreadcrumb = document.getElementById('schema-breadcrumb-page');
