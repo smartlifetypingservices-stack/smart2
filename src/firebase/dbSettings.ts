@@ -38,12 +38,9 @@ export const DEFAULT_GENERAL_SETTINGS: GeneralSettings = {
   workingHours: 'Sat - Thu: 8:00 AM - 10:00 PM',
   mainBranchAddress: 'Abu Shagara & Al Majaz 1, Sharjah, UAE',
   socialLinks: {
-    facebook: 'https://facebook.com/smartlifetyping',
-    instagram: 'https://instagram.com/smartlifetyping',
-    linkedin: 'https://linkedin.com/company/smartlifetyping',
-    twitter: 'https://twitter.com/smartlifetyping',
-    youtube: 'https://youtube.com/@smartlifetyping',
-    googleMaps: 'https://maps.google.com'
+    facebook: 'https://www.facebook.com/smartlifetyping',
+    instagram: 'https://www.instagram.com/smart_life_services/',
+    googleMaps: 'https://www.google.com/maps?cid=5983699994531769075'
   }
 };
 

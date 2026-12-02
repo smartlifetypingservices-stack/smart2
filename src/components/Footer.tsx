@@ -1,30 +1,27 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import {
-  MapPin, Phone, Mail, Clock, MessageSquare, ShieldCheck,
-  Building2, ExternalLink, FileText, CheckCircle2, Sparkles,
-  BookOpen, HelpCircle, Star, Globe, ArrowRight, Facebook, Instagram, Linkedin, Twitter, Tv, Map
+  MapPin, Phone, Clock, MessageSquare, ShieldCheck,
+  Building2, ExternalLink, FileText,
+  BookOpen, Globe, ArrowRight, Facebook, Instagram
 } from 'lucide-react';
 import { BRANCHES_DATA } from '../data/branchesData';
 import { getWhatsAppLink, getWhatsAppDisplayNumber } from '../config/whatsapp';
 import { trackAndOpenWhatsApp } from '../utils/whatsappTracker';
-import { subscribeGeneralSettings, getStoredLocalSettings, SocialLinks } from '../firebase/dbSettings';
 import { handleSpaClick } from '../utils/navigation';
 
 interface FooterProps {
   onNavigate: (page: string, slug?: string) => void;
 }
 
-export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
-  const [socialLinks, setSocialLinks] = useState<SocialLinks>(getStoredLocalSettings().socialLinks || {});
+const FOOTER_SOCIAL_LINKS = {
+  instagram: 'https://www.instagram.com/smart_life_services/',
+  facebook: 'https://www.facebook.com/smartlifetyping',
+  mainBranchMap: 'https://www.google.com/maps?cid=5983699994531769075',
+  alMajazMap:
+    'https://www.google.com/maps/place/SMART+LIFE+TYPING+SERVICES+-+BRANCH+1/@25.3437728,55.3846082,18.04z/data=!4m6!3m5!1s0xae4e7806e3eb6b89:0x506f351958411fb!8m2!3d25.342803!4d55.3862164!16s%2Fg%2F11zgfgll6r'
+};
 
-  useEffect(() => {
-    const unsub = subscribeGeneralSettings((settings) => {
-      if (settings.socialLinks) {
-        setSocialLinks(settings.socialLinks);
-      }
-    });
-    return () => unsub();
-  }, []);
+export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
   const mainBranch = BRANCHES_DATA[0];
 
   const getUrlForPage = (pageId: string, slug?: string) => {
@@ -94,39 +91,51 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               </a>
             </div>
 
-            {/* Live Social Media Links Row */}
-            <div className="flex items-center gap-2 pt-2">
+            {/* Live Social & Map Links Row */}
+            <div className="flex flex-wrap items-center gap-2 pt-2">
               <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider mr-1">Follow Us:</span>
-              {socialLinks.facebook && (
-                <a href={socialLinks.facebook} target="_blank" rel="noreferrer" className="w-8 h-8 rounded-lg bg-slate-900 border border-slate-800 hover:border-blue-500 text-slate-400 hover:text-blue-400 flex items-center justify-center transition" title="Facebook">
-                  <Facebook className="w-3.5 h-3.5" />
-                </a>
-              )}
-              {socialLinks.instagram && (
-                <a href={socialLinks.instagram} target="_blank" rel="noreferrer" className="w-8 h-8 rounded-lg bg-slate-900 border border-slate-800 hover:border-pink-500 text-slate-400 hover:text-pink-400 flex items-center justify-center transition" title="Instagram">
-                  <Instagram className="w-3.5 h-3.5" />
-                </a>
-              )}
-              {socialLinks.linkedin && (
-                <a href={socialLinks.linkedin} target="_blank" rel="noreferrer" className="w-8 h-8 rounded-lg bg-slate-900 border border-slate-800 hover:border-blue-600 text-slate-400 hover:text-blue-500 flex items-center justify-center transition" title="LinkedIn">
-                  <Linkedin className="w-3.5 h-3.5" />
-                </a>
-              )}
-              {socialLinks.twitter && (
-                <a href={socialLinks.twitter} target="_blank" rel="noreferrer" className="w-8 h-8 rounded-lg bg-slate-900 border border-slate-800 hover:border-slate-400 text-slate-400 hover:text-white flex items-center justify-center transition" title="X / Twitter">
-                  <Twitter className="w-3.5 h-3.5" />
-                </a>
-              )}
-              {socialLinks.youtube && (
-                <a href={socialLinks.youtube} target="_blank" rel="noreferrer" className="w-8 h-8 rounded-lg bg-slate-900 border border-slate-800 hover:border-red-500 text-slate-400 hover:text-red-400 flex items-center justify-center transition" title="YouTube">
-                  <Tv className="w-3.5 h-3.5" />
-                </a>
-              )}
-              {socialLinks.googleMaps && (
-                <a href={socialLinks.googleMaps} target="_blank" rel="noreferrer" className="w-8 h-8 rounded-lg bg-slate-900 border border-slate-800 hover:border-emerald-500 text-slate-400 hover:text-emerald-400 flex items-center justify-center transition" title="Google Maps Location">
-                  <Map className="w-3.5 h-3.5" />
-                </a>
-              )}
+              <a
+                href={FOOTER_SOCIAL_LINKS.facebook}
+                target="_blank"
+                rel="noopener"
+                aria-label="Facebook"
+                title="Facebook"
+                className="w-8 h-8 rounded-lg bg-slate-900 border border-slate-800 hover:border-blue-500 text-slate-400 hover:text-blue-400 flex items-center justify-center transition"
+              >
+                <Facebook className="w-3.5 h-3.5" />
+              </a>
+              <a
+                href={FOOTER_SOCIAL_LINKS.instagram}
+                target="_blank"
+                rel="noopener"
+                aria-label="Instagram"
+                title="Instagram"
+                className="w-8 h-8 rounded-lg bg-slate-900 border border-slate-800 hover:border-pink-500 text-slate-400 hover:text-pink-400 flex items-center justify-center transition"
+              >
+                <Instagram className="w-3.5 h-3.5" />
+              </a>
+              <a
+                href={FOOTER_SOCIAL_LINKS.mainBranchMap}
+                target="_blank"
+                rel="noopener"
+                aria-label="Main Branch"
+                title="Main Branch"
+                className="inline-flex items-center gap-1.5 h-8 px-2.5 rounded-lg bg-slate-900 border border-slate-800 hover:border-emerald-500 text-slate-300 hover:text-emerald-400 text-[11px] font-semibold transition"
+              >
+                <MapPin className="w-3.5 h-3.5 shrink-0" />
+                <span>Main Branch</span>
+              </a>
+              <a
+                href={FOOTER_SOCIAL_LINKS.alMajazMap}
+                target="_blank"
+                rel="noopener"
+                aria-label="Al Majaz 1 Branch"
+                title="Al Majaz 1 Branch"
+                className="inline-flex items-center gap-1.5 h-8 px-2.5 rounded-lg bg-slate-900 border border-slate-800 hover:border-emerald-500 text-slate-300 hover:text-emerald-400 text-[11px] font-semibold transition"
+              >
+                <MapPin className="w-3.5 h-3.5 shrink-0" />
+                <span>Al Majaz 1 Branch</span>
+              </a>
             </div>
           </div>
 

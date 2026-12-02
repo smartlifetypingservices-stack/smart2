@@ -77,16 +77,20 @@ const MAIN_BRANCH_ENTITY = {
   "priceRange": "$$"
 };
 
-// Al Majaz shop number, telephone, opening hours and hasMap are [FILL] and omitted until provided.
+// Al Majaz opening hours remain omitted until client provides them.
 const AL_MAJAZ_BRANCH_ENTITY = {
   "@type": "LocalBusiness",
   "@id": `${SITE_DOMAIN}/branches/al-majaz/#localbusiness`,
   "name": "Smart Life Typing Services - Al Majaz 1",
   "url": `${SITE_DOMAIN}/branches/al-majaz/`,
+  // TODO confirm with client
+  "telephone": "+971502290133",
+  "hasMap": "https://www.google.com/maps/place/SMART+LIFE+TYPING+SERVICES+-+BRANCH+1/@25.3437728,55.3846082,18.04z/data=!4m6!3m5!1s0xae4e7806e3eb6b89:0x506f351958411fb!8m2!3d25.342803!4d55.3862164!16s%2Fg%2F11zgfgll6r",
   "sameAs": SOCIAL_SAME_AS,
   "address": {
     "@type": "PostalAddress",
-    "streetAddress": "Safeer Building, Al Majaz 1",
+    // TODO confirm with client
+    "streetAddress": "Safeer Building, Shop No. 2, Al Majaz 1",
     "addressLocality": "Sharjah",
     "addressRegion": "Sharjah",
     "addressCountry": "AE"
