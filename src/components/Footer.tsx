@@ -1,7 +1,7 @@
 import React from 'react';
 import {
   MapPin, Phone, Clock, MessageSquare, ShieldCheck,
-  Building2, ExternalLink, FileText,
+  Building2, ExternalLink, FileText, Star,
   BookOpen, Globe, ArrowRight, Facebook, Instagram
 } from 'lucide-react';
 import { BRANCHES_DATA } from '../data/branchesData';
