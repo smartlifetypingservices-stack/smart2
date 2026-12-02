@@ -268,30 +268,34 @@ export function generateXmlSitemap(dynamicServices?: ServiceItem[], dynamicBlogs
   let xml = `<?xml version="1.0" encoding="UTF-8"?>\n`;
   xml += `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n`;
 
+  const addUrl = (loc: string) => {
+    xml += `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${currentDate}</lastmod>\n  </url>\n`;
+  };
+
   // Main Landing Pages
-  xml += `  <url>\n    <loc>${SITE_DOMAIN}/</loc>\n  </url>\n`;
-  xml += `  <url>\n    <loc>${SITE_DOMAIN}/services/</loc>\n  </url>\n`;
-  xml += `  <url>\n    <loc>${SITE_DOMAIN}/branches/</loc>\n  </url>\n`;
-  xml += `  <url>\n    <loc>${SITE_DOMAIN}/reviews/</loc>\n  </url>\n`;
-  xml += `  <url>\n    <loc>${SITE_DOMAIN}/company/</loc>\n  </url>\n`;
-  xml += `  <url>\n    <loc>${SITE_DOMAIN}/guides/</loc>\n  </url>\n`;
-  xml += `  <url>\n    <loc>${SITE_DOMAIN}/faq/</loc>\n  </url>\n`;
-  xml += `  <url>\n    <loc>${SITE_DOMAIN}/privacy-policy/</loc>\n  </url>\n`;
+  addUrl(`${SITE_DOMAIN}/`);
+  addUrl(`${SITE_DOMAIN}/services/`);
+  addUrl(`${SITE_DOMAIN}/branches/`);
+  addUrl(`${SITE_DOMAIN}/reviews/`);
+  addUrl(`${SITE_DOMAIN}/company/`);
+  addUrl(`${SITE_DOMAIN}/guides/`);
+  addUrl(`${SITE_DOMAIN}/faq/`);
+  addUrl(`${SITE_DOMAIN}/privacy-policy/`);
 
   // Branches
   BRANCHES_DATA.forEach(branch => {
     const slug = branch.slug || (branch.id === 'main-branch' ? 'abu-shagara' : 'al-majaz');
-    xml += `  <url>\n    <loc>${SITE_DOMAIN}/branches/${slug}/</loc>\n  </url>\n`;
+    addUrl(`${SITE_DOMAIN}/branches/${slug}/`);
   });
 
   // Dynamic Service Deep Linking URLs
   servicesList.forEach(service => {
-    xml += `  <url>\n    <loc>${SITE_DOMAIN}/services/${service.id}/</loc>\n  </url>\n`;
+    addUrl(`${SITE_DOMAIN}/services/${service.id}/`);
   });
 
   // Blog Guides Articles
   blogsList.forEach(post => {
-    xml += `  <url>\n    <loc>${SITE_DOMAIN}/guides/${post.slug}/</loc>\n  </url>\n`;
+    addUrl(`${SITE_DOMAIN}/guides/${post.slug}/`);
   });
 
   xml += `</urlset>`;

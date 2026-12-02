@@ -118,7 +118,7 @@ export const subscribeGeneralSettings = (onData: (settings: GeneralSettings) => 
   // Always emit initial local value immediately
   onData(getStoredLocalSettings());
 
-  if (typeof window !== 'undefined') {
+  if (import.meta.env.DEV && typeof window !== 'undefined') {
     fetch('/api/get-cms-data')
       .then(res => (res.ok ? res.json() : null))
       .then(json => {

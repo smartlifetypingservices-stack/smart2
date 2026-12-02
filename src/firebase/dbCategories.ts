@@ -141,7 +141,7 @@ export const subscribeCategories = (onData: (categories: CategoryItem[]) => void
   }
 
   handleLocalUpdate();
-  if (typeof window !== 'undefined') {
+  if (import.meta.env.DEV && typeof window !== 'undefined') {
     fetch('/api/get-cms-data')
       .then(res => (res.ok ? res.json() : null))
       .then(json => {

@@ -207,7 +207,7 @@ export const fetchServices = async (): Promise<ServiceItem[]> => {
     }
   }
 
-  if (!list.length) {
+  if (import.meta.env.DEV && !list.length) {
     try {
       const res = await fetch('/api/get-cms-data');
       if (res.ok) {
@@ -268,8 +268,8 @@ export const subscribeServices = (onData: (services: ServiceItem[]) => void): ((
     }
   }
 
-  // Also fetch global cloud CMS data if Firestore is offline
-  if (typeof window !== 'undefined') {
+  // Also fetch global cloud CMS data in local dev if Firestore is offline
+  if (import.meta.env.DEV && typeof window !== 'undefined') {
     fetch('/api/get-cms-data')
       .then(res => (res.ok ? res.json() : null))
       .then(json => {
@@ -501,7 +501,7 @@ export const fetchBlogPosts = async (): Promise<BlogPost[]> => {
     }
   }
 
-  if (!list.length) {
+  if (import.meta.env.DEV && !list.length) {
     try {
       const res = await fetch('/api/get-cms-data');
       if (res.ok) {
@@ -548,11 +548,13 @@ export const subscribeBlogPosts = (onData: (posts: BlogPost[]) => void): (() => 
     }
   }
 
-  fetch('/api/get-cms-data').then(res => res.json()).then(json => {
-    if (json.success && json.data && json.data.blogs && Array.isArray(json.data.blogs)) {
-      handleUpdate(json.data.blogs);
-    }
-  }).catch(() => { });
+  if (import.meta.env.DEV && typeof window !== 'undefined') {
+    fetch('/api/get-cms-data').then(res => res.json()).then(json => {
+      if (json.success && json.data && json.data.blogs && Array.isArray(json.data.blogs)) {
+        handleUpdate(json.data.blogs);
+      }
+    }).catch(() => { });
+  }
 
   const handleLocalEvent = () => handleUpdate();
   handleUpdate();
@@ -760,7 +762,7 @@ export const subscribeBranches = (onData: (branches: Branch[]) => void): (() => 
     }
   }
 
-  if (typeof window !== 'undefined') {
+  if (import.meta.env.DEV && typeof window !== 'undefined') {
     fetch('/api/get-cms-data')
       .then(res => (res.ok ? res.json() : null))
       .then(json => {
@@ -844,7 +846,7 @@ export const subscribeFaqs = (onData: (faqs: FaqItem[]) => void): (() => void) =
     }
   }
 
-  if (typeof window !== 'undefined') {
+  if (import.meta.env.DEV && typeof window !== 'undefined') {
     fetch('/api/get-cms-data')
       .then(res => (res.ok ? res.json() : null))
       .then(json => {
