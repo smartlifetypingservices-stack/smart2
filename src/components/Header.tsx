@@ -114,10 +114,16 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate }) => {
   return (
     <header className="sticky top-0 z-50 bg-white border-b border-slate-200/80 shadow-xs">
       {/* Top Utility Contact Bar - Vertically Shifting Branch Information */}
-      <div
-        onClick={() => handleNavClick('branches')}
-        className="bg-slate-900 text-slate-300 text-xs py-2 px-3.5 sm:px-6 lg:px-8 cursor-pointer hover:bg-slate-950 transition-colors border-b border-slate-800/80 group w-full overflow-hidden"
-        title="Click to view all Sharjah branch locations, maps, and working hours"
+      <a
+        href="/branches/"
+        onClick={(e) => {
+          if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+            e.preventDefault();
+            handleNavClick('branches');
+          }
+        }}
+        className="block bg-slate-900 text-slate-300 text-xs py-2 px-3.5 sm:px-6 lg:px-8 cursor-pointer hover:bg-slate-950 transition-colors border-b border-slate-800/80 group w-full overflow-hidden"
+        title="View all Sharjah branch locations, maps, and working hours"
       >
         <div className="max-w-7xl mx-auto flex items-center justify-between gap-2 sm:gap-3 overflow-hidden h-6 relative w-full">
 
@@ -167,7 +173,7 @@ export const Header: React.FC<HeaderProps> = ({ currentPage, onNavigate }) => {
           </div>
 
         </div>
-      </div>
+      </a>
 
       {/* Main Header Navigation */}
       <div className="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-2 sm:gap-4">

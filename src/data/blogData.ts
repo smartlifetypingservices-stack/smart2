@@ -24,7 +24,7 @@ export const BLOG_POSTS: BlogPost[] = [
     readTime: "4 min read",
     summary: "Complete guide to UAE family residence visa renewal in Sharjah: sponsoring spouse and children, salary requirements, EJARI, medical fitness, and Emirates ID steps.",
     coverImage: "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?q=80&w=1200&auto=format&fit=crop",
-    relatedServiceId: "srv-1",
+    relatedServiceId: "family-visa",
     seoKeywords: ["family visa renewal sharjah", "icp family residency", "ejari tenancy contract", "emirates id typing"],
     keyTakeaways: [
       "Minimum required salary is AED 4,000 or AED 3,000 + accommodation.",
@@ -50,7 +50,7 @@ export const BLOG_POSTS: BlogPost[] = [
     readTime: "5 min read",
     summary: "Step-by-step guide on how to attest educational and personal certificates for UAE employment and visas, including degree, marriage, and birth certificates via MoFA UAE.",
     coverImage: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=1200&auto=format&fit=crop",
-    relatedServiceId: "srv-6",
+    relatedServiceId: "certificate-attestation",
     seoKeywords: ["mofa attestation sharjah", "degree certificate attestation", "marriage certificate legal stamp"],
     keyTakeaways: [
       "Attestation starts in the issuing home country (HRD/Notary & Embassy).",
@@ -100,7 +100,7 @@ export const BLOG_POSTS: BlogPost[] = [
     readTime: "4 min read",
     summary: "Understanding MoHRE labour contracts and offer letter typing rules in Sharjah and UAE, including electronic work permits and contract modifications.",
     coverImage: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=1200&auto=format&fit=crop",
-    relatedServiceId: "srv-4",
+    relatedServiceId: "labour-visa",
     seoKeywords: ["mohre labour contract sharjah", "work permit typing", "tasheel offer letter uae"],
     keyTakeaways: [
       "Offer letters must match the electronic employment contract generated in MoHRE.",

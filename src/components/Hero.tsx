@@ -306,14 +306,19 @@ export const Hero: React.FC<HeroProps> = ({
                   <span className="truncate">Instant WhatsApp Inquiry</span>
                 </a>
 
-                <button
-                  type="button"
-                  onClick={onExploreServices}
+                <a
+                  href="/services/"
+                  onClick={(e) => {
+                    if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+                      e.preventDefault();
+                      onExploreServices();
+                    }
+                  }}
                   className="w-full sm:w-1/2 inline-flex items-center justify-center gap-2 bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold px-3 py-2.5 sm:py-3 rounded-xl transition-all cursor-pointer shadow-sm hover:-translate-y-0.5 text-center truncate"
                 >
                   <FileText className="w-4 h-4 text-blue-400 shrink-0" />
                   <span className="truncate">Browse Services Catalog</span>
-                </button>
+                </a>
               </div>
             </div>
 

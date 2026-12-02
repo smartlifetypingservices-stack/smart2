@@ -7,6 +7,7 @@ import { getWhatsAppLink } from '../config/whatsapp';
 import { trackAndOpenWhatsApp } from '../utils/whatsappTracker';
 import { generateArticleSchema, generateBreadcrumbSchema, SITE_DOMAIN } from '../data/seoData';
 import { subscribeBlogPosts, subscribeServices, subscribeBranches } from '../firebase/dbServices';
+import { handleSpaClick } from '../utils/navigation';
 import { 
   BookOpen, 
   Clock, 
@@ -110,30 +111,33 @@ export const ArticlePage: React.FC<ArticlePageProps> = ({ articleSlug, onNavigat
       {/* Breadcrumb Navigation Bar */}
       <div className="flex items-center justify-between gap-4 flex-wrap text-xs font-medium text-slate-500 pb-6 border-b border-slate-200/80 mb-6">
         <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 flex-wrap">
-          <button 
-            onClick={() => onNavigate('home')} 
+          <a
+            href="/"
+            onClick={(e) => handleSpaClick(e, () => onNavigate('home'))}
             className="hover:text-blue-700 transition-colors cursor-pointer"
           >
             Home
-          </button>
+          </a>
           <ChevronRight className="w-3 h-3 text-slate-400" />
-          <button 
-            onClick={() => onNavigate('blog')} 
+          <a
+            href="/guides/"
+            onClick={(e) => handleSpaClick(e, () => onNavigate('blog'))}
             className="hover:text-blue-700 transition-colors cursor-pointer"
           >
             Updates & Guides
-          </button>
+          </a>
           <ChevronRight className="w-3 h-3 text-slate-400" />
           <span className="text-slate-800 font-semibold truncate max-w-[200px] sm:max-w-xs">{article.category}</span>
         </nav>
 
-        <button
-          onClick={() => onNavigate('blog')}
+        <a
+          href="/guides/"
+          onClick={(e) => handleSpaClick(e, () => onNavigate('blog'))}
           className="inline-flex items-center gap-1 text-xs font-semibold text-slate-600 hover:text-blue-700 cursor-pointer"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           <span>All Guides</span>
-        </button>
+        </a>
       </div>
 
       {/* Main 2-Column Full Width Grid Layout */}
@@ -241,7 +245,15 @@ export const ArticlePage: React.FC<ArticlePageProps> = ({ articleSlug, onNavigat
               </div>
 
               <div className="space-y-1">
-                <h3 className="text-base font-bold text-slate-900">{linkedService.title}</h3>
+                <h3 className="text-base font-bold text-slate-900">
+                  <a
+                    href={`/services/${linkedService.id}/`}
+                    onClick={(e) => handleSpaClick(e, () => onNavigate('service-detail', linkedService.id))}
+                    className="hover:text-blue-700 transition-colors"
+                  >
+                    {linkedService.title}
+                  </a>
+                </h3>
                 <p className="text-xs text-slate-600 leading-relaxed">{linkedService.shortDesc}</p>
               </div>
 
@@ -251,7 +263,14 @@ export const ArticlePage: React.FC<ArticlePageProps> = ({ articleSlug, onNavigat
               </div>
 
               <div className="pt-2 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100">
-                <span className="text-xs text-slate-500 font-medium">Smart Life Typing Center • Sharjah</span>
+                <a
+                  href={`/services/${linkedService.id}/`}
+                  onClick={(e) => handleSpaClick(e, () => onNavigate('service-detail', linkedService.id))}
+                  className="inline-flex items-center gap-1 text-xs font-bold text-blue-700 hover:underline"
+                >
+                  <span>{linkedService.title} in Sharjah</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </a>
                 <a
                   href={getWhatsAppLink({ serviceTitle: linkedService.title, message: `Hi Smart Life Typing, I read your article "${article.title}" and would like assistance with ${linkedService.title}.` })}
                   onClick={() => {
@@ -378,10 +397,11 @@ export const ArticlePage: React.FC<ArticlePageProps> = ({ articleSlug, onNavigat
 
             <div className="space-y-2">
               {relatedArticles.map((rel) => (
-                <div 
-                  key={rel.id} 
-                  onClick={() => onNavigate('blog-article', rel.slug)}
-                  className="bg-white border border-slate-200 rounded-lg p-3 hover:border-slate-300 transition-all cursor-pointer space-y-1 group"
+                <a
+                  key={rel.id}
+                  href={`/guides/${rel.slug}/`}
+                  onClick={(e) => handleSpaClick(e, () => onNavigate('blog-article', rel.slug))}
+                  className="bg-white border border-slate-200 rounded-lg p-3 hover:border-slate-300 transition-all cursor-pointer space-y-1 group block"
                 >
                   <span className="text-[10px] font-bold text-blue-700 uppercase tracking-wider block">
                     {rel.category}
@@ -390,10 +410,10 @@ export const ArticlePage: React.FC<ArticlePageProps> = ({ articleSlug, onNavigat
                     {rel.title}
                   </h3>
                   <span className="text-[10px] text-slate-500 flex items-center gap-1 font-medium pt-1">
-                    <span>Read Guide</span>
+                    <span>{rel.category} guide</span>
                     <ChevronRight className="w-3 h-3 text-blue-600" />
                   </span>
-                </div>
+                </a>
               ))}
             </div>
           </div>

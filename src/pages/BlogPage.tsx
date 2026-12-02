@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { BLOG_POSTS, BlogPost } from '../data/blogData';
 import { subscribeBlogPosts } from '../firebase/dbServices';
+import { handleSpaClick } from '../utils/navigation';
 import { 
   BookOpen, 
   Search, 
@@ -117,9 +118,10 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onNavigate }) => {
             className="bg-white border border-slate-200/90 rounded-lg overflow-hidden shadow-2xs hover:border-slate-300 hover:shadow-xs transition-all flex flex-col justify-between group"
           >
             {post.coverImage && (
-              <div 
-                onClick={() => handleReadGuide(post.slug)}
-                className="w-full h-36 overflow-hidden bg-slate-100 cursor-pointer relative"
+              <a
+                href={`/guides/${post.slug}/`}
+                onClick={(e) => handleSpaClick(e, () => handleReadGuide(post.slug))}
+                className="w-full h-36 overflow-hidden bg-slate-100 cursor-pointer relative block"
               >
                 <img 
                   src={post.coverImage} 
@@ -129,7 +131,7 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onNavigate }) => {
                 <span className="absolute top-2.5 left-2.5 bg-white/90 backdrop-blur-xs text-slate-800 text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded shadow-2xs border border-slate-200/60">
                   {post.category}
                 </span>
-              </div>
+              </a>
             )}
 
             <div className="p-4 space-y-2.5 flex-grow flex flex-col justify-between">
@@ -146,11 +148,14 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onNavigate }) => {
                   </span>
                 </div>
 
-                <h2 
-                  onClick={() => handleReadGuide(post.slug)}
-                  className="text-sm sm:text-base font-bold text-slate-900 leading-snug cursor-pointer group-hover:text-blue-700 transition-colors line-clamp-2"
-                >
-                  {post.title}
+                <h2 className="text-sm sm:text-base font-bold text-slate-900 leading-snug group-hover:text-blue-700 transition-colors line-clamp-2">
+                  <a
+                    href={`/guides/${post.slug}/`}
+                    onClick={(e) => handleSpaClick(e, () => handleReadGuide(post.slug))}
+                    className="hover:text-blue-700 transition-colors"
+                  >
+                    {post.title}
+                  </a>
                 </h2>
 
                 <p className="text-slate-600 text-xs leading-relaxed line-clamp-2">
@@ -160,13 +165,14 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onNavigate }) => {
 
               <div className="pt-2.5 border-t border-slate-100 flex items-center justify-between text-xs">
                 <span className="text-[11px] text-slate-400 font-medium">{post.date}</span>
-                <button
-                  onClick={() => handleReadGuide(post.slug)}
+                <a
+                  href={`/guides/${post.slug}/`}
+                  onClick={(e) => handleSpaClick(e, () => handleReadGuide(post.slug))}
                   className="text-xs font-bold text-blue-700 hover:text-blue-800 flex items-center gap-1 cursor-pointer"
                 >
-                  <span>Read Guide</span>
+                  <span>{post.category} guide</span>
                   <ArrowRight className="w-3 h-3" />
-                </button>
+                </a>
               </div>
             </div>
           </div>

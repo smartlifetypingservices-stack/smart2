@@ -8,6 +8,7 @@ import { BRANCHES_DATA } from '../data/branchesData';
 import { getWhatsAppLink, getWhatsAppDisplayNumber } from '../config/whatsapp';
 import { trackAndOpenWhatsApp } from '../utils/whatsappTracker';
 import { subscribeGeneralSettings, getStoredLocalSettings, SocialLinks } from '../firebase/dbSettings';
+import { handleSpaClick } from '../utils/navigation';
 
 interface FooterProps {
   onNavigate: (page: string, slug?: string) => void;
@@ -83,13 +84,14 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
                 <span>100% Guaranteed Documentation Accuracy</span>
               </div>
-              <button
-                onClick={() => handleLinkClick('reviews')}
+              <a
+                href="/reviews/"
+                onClick={(e) => handleSpaClick(e, () => handleLinkClick('reviews'))}
                 className="flex items-center gap-2 text-slate-300 hover:text-amber-300 font-medium cursor-pointer transition-colors"
               >
                 <Star className="w-4 h-4 fill-amber-400 text-amber-400 shrink-0" />
                 <span>240+ 5-Star Verified Google Reviews</span>
-              </button>
+              </a>
             </div>
 
             {/* Live Social Media Links Row */}
@@ -159,8 +161,9 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             </a>
 
             {/* Google Maps / Office Branches Link */}
-            <button
-              onClick={() => handleLinkClick('branches')}
+            <a
+              href="/branches/"
+              onClick={(e) => handleSpaClick(e, () => handleLinkClick('branches'))}
               className="flex items-center gap-3 text-slate-200 hover:text-blue-400 transition-colors group cursor-pointer text-left shrink-0"
             >
               <div className="w-9 h-9 rounded-lg bg-slate-900 border border-slate-800 text-blue-400 flex items-center justify-center shrink-0">
@@ -174,7 +177,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                   Abu Shagara & Al Majaz 1
                 </span>
               </div>
-            </button>
+            </a>
 
           </div>
 
@@ -279,8 +282,18 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 </a>
               </li>
               <li>
-                <a href="/services/indian-passport-renewal/" onClick={(e) => { e.preventDefault(); handleLinkClick('service-detail', 'indian-passport-renewal'); }} className="hover:text-white transition-colors cursor-pointer text-left block">
+                <a href="/services/indian-passport-renewal/" onClick={(e) => handleSpaClick(e, () => handleLinkClick('service-detail', 'indian-passport-renewal'))} className="hover:text-white transition-colors cursor-pointer text-left block">
                   Indian Passport (Alhind) Renewal
+                </a>
+              </li>
+              <li>
+                <a href="/services/saudi-visa-typing/" onClick={(e) => handleSpaClick(e, () => handleLinkClick('service-detail', 'saudi-visa-typing'))} className="hover:text-white transition-colors cursor-pointer text-left block">
+                  Saudi Visa Typing in Sharjah
+                </a>
+              </li>
+              <li>
+                <a href="/services/police-clearance-certificate/" onClick={(e) => handleSpaClick(e, () => handleLinkClick('service-detail', 'police-clearance-certificate'))} className="hover:text-white transition-colors cursor-pointer text-left block">
+                  Police Clearance Certificate Help
                 </a>
               </li>
             </ul>
@@ -398,8 +411,9 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
 
             <ul className="space-y-3 text-xs">
               <li>
-                <button
-                  onClick={() => handleLinkClick('branches')}
+                <a
+                  href="/branches/abu-shagara/"
+                  onClick={(e) => handleSpaClick(e, () => handleLinkClick('branches', 'abu-shagara'))}
                   className="group text-left space-y-0.5 cursor-pointer block hover:text-blue-300 transition-colors"
                 >
                   <span className="text-xs font-bold text-blue-400 group-hover:underline flex items-center gap-1">
@@ -409,12 +423,13 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                   <p className="text-slate-400 text-[11px] leading-snug">
                     Mirza Building, Shop No. 3, Next to Orient Exchange
                   </p>
-                </button>
+                </a>
               </li>
 
               <li>
-                <button
-                  onClick={() => handleLinkClick('branches')}
+                <a
+                  href="/branches/al-majaz/"
+                  onClick={(e) => handleSpaClick(e, () => handleLinkClick('branches', 'al-majaz'))}
                   className="group text-left space-y-0.5 cursor-pointer block hover:text-emerald-300 transition-colors"
                 >
                   <span className="text-xs font-bold text-emerald-400 group-hover:underline flex items-center gap-1">
@@ -424,7 +439,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                   <p className="text-slate-400 text-[11px] leading-snug">
                     Safeer Building, Shop No. 2, Al Majaz 1
                   </p>
-                </button>
+                </a>
               </li>
             </ul>
 
@@ -463,13 +478,14 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
         <div className="pt-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 border-t border-slate-900">
           <p>© {new Date().getFullYear()} Smart Life Typing Services. All Rights Reserved. Sharjah, UAE.</p>
           <div className="flex items-center gap-3 text-[11px] text-slate-400">
-            <button
-              onClick={() => handleLinkClick('privacy')}
+            <a
+              href="/privacy-policy/"
+              onClick={(e) => handleSpaClick(e, () => handleLinkClick('privacy'))}
               className="hover:text-blue-300 font-semibold underline underline-offset-4 transition-colors cursor-pointer text-blue-400 flex items-center gap-1"
             >
               <ShieldCheck className="w-3.5 h-3.5 text-blue-400" />
               <span>Privacy Policy & Data Protection</span>
-            </button>
+            </a>
             <span>•</span>
             <span>Government Document Typing & Passport Services</span>
           </div>

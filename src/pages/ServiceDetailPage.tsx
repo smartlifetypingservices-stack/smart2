@@ -6,15 +6,18 @@ import { getWhatsAppLink } from '../config/whatsapp';
 import { trackAndOpenWhatsApp } from '../utils/whatsappTracker';
 import { generateGovernmentServiceSchema, generateBreadcrumbSchema, SITE_DOMAIN } from '../data/seoData';
 import { subscribeServices } from '../firebase/dbServices';
-import { 
-  FileText, 
-  Clock, 
-  CheckCircle2, 
-  MessageSquare, 
-  ArrowLeft, 
-  Copy, 
-  Check, 
-  MapPin, 
+import { handleSpaClick, getRelatedServicesList, getMatchingGuideForService } from '../utils/navigation';
+import {
+  FileText,
+  Clock,
+  CheckCircle2,
+  MessageSquare,
+  ArrowLeft,
+  ArrowRight,
+  BookOpen,
+  Copy,
+  Check,
+  MapPin,
   ExternalLink,
   ChevronRight,
   HelpCircle,
@@ -42,7 +45,8 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ serviceId,
   }, []);
 
   const service = services.find(s => s.id === serviceId) || services[0];
-  const relatedServices = services.filter(s => s.id !== service.id && s.category === service.category).slice(0, 3);
+  const relatedServices = getRelatedServicesList(services, service, 3);
+  const matchingGuide = getMatchingGuideForService(service.id);
 
   // Structured Schema Injection (title and meta description managed centrally by seoManager)
   useEffect(() => {
@@ -90,30 +94,33 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ serviceId,
       {/* Breadcrumbs Bar */}
       <div className="flex items-center justify-between gap-4 flex-wrap text-xs font-medium text-slate-500 pb-6 border-b border-slate-200/80 mb-6">
         <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 flex-wrap">
-          <button 
-            onClick={() => onNavigate('home')} 
+          <a
+            href="/"
+            onClick={(e) => handleSpaClick(e, () => onNavigate('home'))}
             className="hover:text-blue-700 transition-colors cursor-pointer"
           >
             Home
-          </button>
+          </a>
           <ChevronRight className="w-3 h-3 text-slate-400" />
-          <button 
-            onClick={() => onNavigate('services')} 
+          <a
+            href="/services/"
+            onClick={(e) => handleSpaClick(e, () => onNavigate('services'))}
             className="hover:text-blue-700 transition-colors cursor-pointer"
           >
             Services Catalog
-          </button>
+          </a>
           <ChevronRight className="w-3 h-3 text-slate-400" />
           <span className="text-slate-800 font-semibold truncate max-w-[200px] sm:max-w-xs">{service.title}</span>
         </nav>
 
-        <button
-          onClick={() => onNavigate('services')}
+        <a
+          href="/services/"
+          onClick={(e) => handleSpaClick(e, () => onNavigate('services'))}
           className="inline-flex items-center gap-1 text-xs font-semibold text-slate-600 hover:text-blue-700 cursor-pointer"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           <span>All Services</span>
-        </button>
+        </a>
       </div>
 
       {/* Main 2-Column Full Width Grid */}
@@ -257,6 +264,53 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ serviceId,
             </div>
           </section>
 
+          {/* Matching Guide Link */}
+          {matchingGuide && (
+            <section className="bg-blue-50/70 border border-blue-200/80 rounded-xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="space-y-1">
+                <span className="text-[11px] font-bold text-blue-700 uppercase tracking-wider flex items-center gap-1.5">
+                  <BookOpen className="w-3.5 h-3.5" />
+                  <span>Step-by-Step UAE Documentation Guide</span>
+                </span>
+                <p className="text-sm font-bold text-slate-900">{matchingGuide.title}</p>
+              </div>
+              <a
+                href={`/guides/${matchingGuide.slug}/`}
+                onClick={(e) => handleSpaClick(e, () => onNavigate('blog-article', matchingGuide.slug))}
+                className="inline-flex items-center gap-1.5 bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold px-4 py-2.5 rounded-lg transition-colors shrink-0"
+              >
+                <span>{matchingGuide.title}</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </a>
+            </section>
+          )}
+
+          {/* Related Services Bottom Block */}
+          {relatedServices.length > 0 && (
+            <section className="space-y-3 pt-4 border-t border-slate-200/80">
+              <h2 className="text-lg font-bold text-slate-900">
+                Related services
+              </h2>
+              <div className="grid sm:grid-cols-3 gap-3">
+                {relatedServices.map((rel) => (
+                  <a
+                    key={rel.id}
+                    href={`/services/${rel.id}/`}
+                    onClick={(e) => handleSpaClick(e, () => onNavigate('service-detail', rel.id))}
+                    className="bg-white border border-slate-200 rounded-xl p-4 hover:border-blue-300 hover:shadow-2xs transition-all space-y-1.5 group block"
+                  >
+                    <p className="font-bold text-slate-900 text-xs sm:text-sm leading-snug group-hover:text-blue-700 transition-colors">
+                      {rel.title}
+                    </p>
+                    <span className="text-[11px] text-slate-500 block">
+                      Processing: {rel.processingTime}
+                    </span>
+                  </a>
+                ))}
+              </div>
+            </section>
+          )}
+
         </div>
 
         {/* Sticky Right Sidebar (4 Cols) */}
@@ -341,18 +395,19 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ serviceId,
 
               <div className="space-y-2">
                 {relatedServices.map((rel) => (
-                  <div 
-                    key={rel.id} 
-                    onClick={() => onNavigate('service-detail', rel.id)}
-                    className="bg-white border border-slate-200 rounded-lg p-3 hover:border-slate-300 transition-all cursor-pointer space-y-1 group"
+                  <a
+                    key={rel.id}
+                    href={`/services/${rel.id}/`}
+                    onClick={(e) => handleSpaClick(e, () => onNavigate('service-detail', rel.id))}
+                    className="bg-white border border-slate-200 rounded-lg p-3 hover:border-slate-300 transition-all cursor-pointer space-y-1 group block"
                   >
-                    <h3 className="font-bold text-slate-900 text-xs leading-snug group-hover:text-blue-700 transition-colors">
+                    <p className="font-bold text-slate-900 text-xs leading-snug group-hover:text-blue-700 transition-colors">
                       {rel.title}
-                    </h3>
+                    </p>
                     <span className="text-[10px] text-slate-400 font-medium block">
                       Processing: {rel.processingTime}
                     </span>
-                  </div>
+                  </a>
                 ))}
               </div>
             </div>

@@ -9,6 +9,7 @@ import { COMPANY_STORY, COMPANY_VALUES } from '../data/companyData';
 import { BLOG_POSTS, BlogPost } from '../data/blogData';
 import { ServiceItem, Branch } from '../types';
 import { subscribeServices, subscribeBranches, subscribeBlogPosts } from '../firebase/dbServices';
+import { handleSpaClick } from '../utils/navigation';
 import { 
   ArrowRight, 
   CheckCircle2, 
@@ -141,11 +142,8 @@ export const HomePage: React.FC<HomePageProps> = ({
 
                     <h3 className="text-base font-bold text-slate-900 leading-snug line-clamp-2 min-h-[2.75rem] flex items-start">
                       <a
-                        href={`/services/${service.id}`}
-                        onClick={(e) => {
-                          e.preventDefault();
-                          onNavigate && onNavigate('service-detail', service.id);
-                        }}
+                        href={`/services/${service.id}/`}
+                        onClick={(e) => handleSpaClick(e, () => onNavigate && onNavigate('service-detail', service.id))}
                         className="hover:text-blue-700 transition-colors"
                       >
                         {service.title}
@@ -197,11 +195,8 @@ export const HomePage: React.FC<HomePageProps> = ({
                   <div className="pt-4 mt-auto border-t border-slate-100 space-y-2 shrink-0">
                     <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2">
                       <a
-                        href={`/services/${service.id}`}
-                        onClick={(e) => {
-                          e.preventDefault();
-                          onSelectServiceDocs(service);
-                        }}
+                        href={`/services/${service.id}/`}
+                        onClick={(e) => handleSpaClick(e, () => onSelectServiceDocs(service))}
                         className="w-full sm:flex-1 bg-slate-900 hover:bg-slate-800 text-white text-xs font-medium py-2.5 sm:py-2 px-3 rounded-lg transition-colors flex items-center justify-center gap-1.5 cursor-pointer min-w-0"
                       >
                         <FileText className="w-3.5 h-3.5 text-blue-400 shrink-0" />
@@ -242,13 +237,14 @@ export const HomePage: React.FC<HomePageProps> = ({
 
           {/* Bottom Action Link: Right-aligned "View Full Catalogue →" */}
           <div className="mt-4 pt-2 flex justify-end">
-            <button
-              onClick={() => onNavigate('services')}
+            <a
+              href="/services/"
+              onClick={(e) => handleSpaClick(e, () => onNavigate('services'))}
               className="inline-flex items-center gap-1.5 text-blue-700 hover:text-blue-900 font-bold text-sm hover:underline transition-colors cursor-pointer group"
             >
               <span>View Full Catalogue</span>
               <ArrowRight className="w-4 h-4 text-blue-600 group-hover:translate-x-1 transition-transform" />
-            </button>
+            </a>
           </div>
         </section>
       )}
@@ -287,13 +283,14 @@ export const HomePage: React.FC<HomePageProps> = ({
             </div>
 
             <div className="pt-2">
-              <button
-                onClick={() => onNavigate('company')}
+              <a
+                href="/company/"
+                onClick={(e) => handleSpaClick(e, () => onNavigate('company'))}
                 className="inline-flex items-center gap-2 bg-blue-700 hover:bg-blue-800 text-white text-xs font-semibold px-5 py-2.5 rounded-lg transition-colors cursor-pointer shadow-2xs"
               >
                 <span>Discover Our Company Story & Gallery</span>
                 <ArrowRight className="w-4 h-4" />
-              </button>
+              </a>
             </div>
           </div>
 
@@ -329,13 +326,14 @@ export const HomePage: React.FC<HomePageProps> = ({
                 Located conveniently in Abu Shagara & Al Majaz 1 with extended working hours
               </p>
             </div>
-            <button
-              onClick={() => onNavigate('branches')}
+            <a
+              href="/branches/"
+              onClick={(e) => handleSpaClick(e, () => onNavigate('branches'))}
               className="inline-flex items-center gap-2 bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition-colors cursor-pointer shrink-0"
             >
               <span>View Branch Maps & Hours</span>
               <ArrowRight className="w-4 h-4" />
-            </button>
+            </a>
           </div>
 
           <div className="grid md:grid-cols-2 gap-6">
@@ -413,11 +411,14 @@ export const HomePage: React.FC<HomePageProps> = ({
           {blogsList.slice(0, 3).map((post) => (
             <div
               key={post.id}
-              onClick={() => onNavigate('blog-article', post.slug)}
-              className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-2xs hover:border-blue-300 hover:shadow-xs transition-all flex flex-col justify-between group cursor-pointer"
+              className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-2xs hover:border-blue-300 hover:shadow-xs transition-all flex flex-col justify-between group"
             >
               {post.coverImage && (
-                <div className="relative w-full h-44 sm:h-48 overflow-hidden bg-slate-100 shrink-0">
+                <a
+                  href={`/guides/${post.slug}/`}
+                  onClick={(e) => handleSpaClick(e, () => onNavigate('blog-article', post.slug))}
+                  className="relative w-full h-44 sm:h-48 overflow-hidden bg-slate-100 shrink-0 block"
+                >
                   <img
                     src={post.coverImage}
                     alt={post.title}
@@ -426,7 +427,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                   <span className="absolute top-3 left-3 bg-white/95 backdrop-blur-xs text-slate-900 text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-md shadow-2xs border border-slate-200/60">
                     {post.category}
                   </span>
-                </div>
+                </a>
               )}
 
               <div className="p-5 space-y-3 flex-grow flex flex-col justify-between">
@@ -444,7 +445,13 @@ export const HomePage: React.FC<HomePageProps> = ({
                   </div>
 
                   <h3 className="text-base font-bold text-slate-900 leading-snug group-hover:text-blue-700 transition-colors line-clamp-2">
-                    {post.title}
+                    <a
+                      href={`/guides/${post.slug}/`}
+                      onClick={(e) => handleSpaClick(e, () => onNavigate('blog-article', post.slug))}
+                      className="hover:text-blue-700 transition-colors"
+                    >
+                      {post.title}
+                    </a>
                   </h3>
 
                   <p className="text-xs text-slate-600 line-clamp-2 leading-relaxed">
@@ -454,10 +461,14 @@ export const HomePage: React.FC<HomePageProps> = ({
 
                 <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
                   <span className="text-[11px] text-slate-400 font-medium">{post.date}</span>
-                  <div className="text-xs font-bold text-blue-700 group-hover:text-blue-800 flex items-center gap-1">
-                    <span>Read Guide</span>
+                  <a
+                    href={`/guides/${post.slug}/`}
+                    onClick={(e) => handleSpaClick(e, () => onNavigate('blog-article', post.slug))}
+                    className="text-xs font-bold text-blue-700 group-hover:text-blue-800 flex items-center gap-1"
+                  >
+                    <span>{post.category} guide</span>
                     <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
-                  </div>
+                  </a>
                 </div>
               </div>
             </div>
@@ -466,13 +477,14 @@ export const HomePage: React.FC<HomePageProps> = ({
 
         {/* Bottom Action Link: Right-aligned "Read All Articles →" (no box type) */}
         <div className="mt-4 pt-2 flex justify-end">
-          <button
-            onClick={() => onNavigate('blog')}
+          <a
+            href="/guides/"
+            onClick={(e) => handleSpaClick(e, () => onNavigate('blog'))}
             className="inline-flex items-center gap-1.5 text-blue-700 hover:text-blue-900 font-bold text-sm hover:underline transition-colors cursor-pointer group"
           >
             <span>Read All Articles</span>
             <ArrowRight className="w-4 h-4 text-blue-600 group-hover:translate-x-1 transition-transform" />
-          </button>
+          </a>
         </div>
       </section>
     </div>

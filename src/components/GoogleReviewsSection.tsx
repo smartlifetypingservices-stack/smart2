@@ -115,12 +115,18 @@ export const GoogleReviewsSection: React.FC<GoogleReviewsSectionProps> = ({ onNa
             </div>
 
             {onNavigate && (
-              <button
-                onClick={() => onNavigate('reviews')}
+              <a
+                href="/reviews/"
+                onClick={(e) => {
+                  if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+                    e.preventDefault();
+                    onNavigate('reviews');
+                  }
+                }}
                 className="bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-xl transition-colors shadow-2xs flex items-center justify-center gap-1.5 cursor-pointer"
               >
                 <span>View All 240+ Reviews</span>
-              </button>
+              </a>
             )}
 
             <button

@@ -257,7 +257,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
                 <div className="pt-4 mt-auto border-t border-slate-100 space-y-2 shrink-0">
                   <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2">
                     <a
-                      href={`/services/${service.id}`}
+                      href={`/services/${service.id}/`}
                       onClick={(e) => {
                         e.preventDefault();
                         onSelectServiceDocs(service);

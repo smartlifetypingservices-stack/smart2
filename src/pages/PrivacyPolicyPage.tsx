@@ -35,13 +35,19 @@ export const PrivacyPolicyPage: React.FC<PrivacyPolicyPageProps> = ({ onNavigate
       {/* Top Header Section */}
       <div className="border-b border-slate-200 pb-8 space-y-4">
         {onNavigate && (
-          <button
-            onClick={() => onNavigate('home')}
+          <a
+            href="/"
+            onClick={(e) => {
+              if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+                e.preventDefault();
+                onNavigate('home');
+              }
+            }}
             className="inline-flex items-center gap-2 text-xs font-bold text-slate-500 hover:text-blue-700 transition-colors cursor-pointer mb-2"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Back to Home</span>
-          </button>
+          </a>
         )}
 
         <div className="flex flex-wrap items-center gap-3 text-xs font-bold text-blue-700">
